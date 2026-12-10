@@ -19,6 +19,7 @@ interface FormState {
   eventName: string;
   boothSize: string;
   projectDetails: string;
+  website: string;
 }
 
 const INITIAL_FORM: FormState = {
@@ -31,6 +32,7 @@ const INITIAL_FORM: FormState = {
   eventName: '',
   boothSize: '',
   projectDetails: '',
+  website: '',
 };
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
@@ -100,20 +102,39 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     }
 
     setSubmitting(true);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 20000);
+
     try {
       const res = await fetch('/api/enquiries', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
         body: JSON.stringify(form),
+        signal: controller.signal,
       });
-      const data = await res.json();
 
-      if (!res.ok || !data.ok) {
-        if (data.fieldErrors) {
+      const contentType = res.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+      const data = isJson
+        ? ((await res.json().catch(() => null)) as {
+            ok?: boolean;
+            emailSent?: boolean;
+            referenceId?: string;
+            message?: string;
+            fieldErrors?: Record<string, string>;
+          } | null)
+        : null;
+
+      if (!res.ok || !data?.ok || !data.emailSent || !data.referenceId) {
+        if (data?.fieldErrors) {
           setFieldErrors(data.fieldErrors);
         }
         setSubmitError(
-          data.message || `Please check your details or email ${BRAND.email} directly.`
+          data?.message ||
+            `We could not send your enquiry right now (Server ${res.status}). Please try again or email ${BRAND.email} directly.`
         );
         return;
       }
@@ -121,11 +142,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       setSubmittedRef(data.referenceId);
       setForm(INITIAL_FORM);
       setFieldErrors({});
-    } catch {
-      setSubmitError(
-        `Network error while sending your brief. Please email us directly at ${BRAND.email}.`
-      );
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        setSubmitError(
+          `The request timed out while sending your enquiry. Please try again or email ${BRAND.email} directly.`
+        );
+      } else {
+        setSubmitError(
+          `Unable to reach the server. Please check your internet connection and try again, or email us directly at ${BRAND.email}.`
+        );
+      }
     } finally {
+      window.clearTimeout(timeoutId);
       setSubmitting(false);
     }
   };
@@ -234,12 +262,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     aria-hidden="true"
                   />
                   <h3 className="mt-4 font-display text-2xl font-medium text-[#FAF6EE]">
-                    Enquiry Received
+                    Enquiry Sent Successfully
                   </h3>
                   <p className="mt-2 text-[15px] text-[#E6DBC8]">
-                    Thank you for contacting EXPOFUSION. Your project reference is{' '}
+                    Thank you for contacting EXPOFUSION. Your project brief has been sent to our
+                    project desk with reference{' '}
                     <span className="font-display font-semibold text-[#FAF6EE]">{submittedRef}</span>.
-                    Our project desk will respond within four business hours.
+                    Our team will respond within four business hours.
                   </p>
                   <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                     <button
@@ -259,6 +288,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate>
+                  <input
+                    type="text"
+                    name="website"
+                    value={form.website}
+                    onChange={updateField('website')}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="sr-only"
+                  />
                   <div className="mb-7 border-b border-[#F5EFE4]/18 pb-5">
                     <h3 className="font-display text-[21px] font-medium text-[#FAF6EE]">
                       Project Enquiry Form

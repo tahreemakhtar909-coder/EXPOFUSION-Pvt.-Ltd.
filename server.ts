@@ -1,45 +1,12 @@
 import 'dotenv/config';
 import express from 'express';
 import { existsSync } from 'node:fs';
-import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isEmailServiceConfigured, processEnquirySubmission } from './api/enquiries.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
-const DATA_DIR = path.resolve(__dirname, 'data');
-const ENQUIRIES_FILE = path.join(DATA_DIR, 'enquiries.json');
-const TMP_ENQUIRIES_FILE = path.join(os.tmpdir(), 'expofusion-enquiries.json');
-
-interface EnquiryPayload {
-  fullName?: unknown;
-  companyName?: unknown;
-  email?: unknown;
-  phone?: unknown;
-  serviceRequired?: unknown;
-  projectLocation?: unknown;
-  eventName?: unknown;
-  boothSize?: unknown;
-  projectDetails?: unknown;
-}
-
-interface StoredEnquiry {
-  referenceId: string;
-  fullName: string;
-  companyName: string;
-  email: string;
-  phone: string;
-  serviceRequired: string;
-  projectLocation: string;
-  eventName: string;
-  boothSize: string;
-  projectDetails: string;
-  submittedAt: string;
-}
-
-const memoryEnquiries: StoredEnquiry[] = [];
 
 function resolvePort(): number {
   const args = process.argv.slice(2);
@@ -58,51 +25,10 @@ function resolvePort(): number {
   return 3000;
 }
 
-function cleanString(value: unknown, maxLength: number): string {
-  if (typeof value !== 'string') return '';
-  return value.trim().slice(0, maxLength);
-}
-
-function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-async function appendEnquiryToFile(filePath: string, record: StoredEnquiry): Promise<void> {
-  await fs.mkdir(path.dirname(filePath), { recursive: true });
-  let existing: StoredEnquiry[] = [];
-  try {
-    const raw = await fs.readFile(filePath, 'utf-8');
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      existing = parsed;
-    }
-  } catch {
-    existing = [];
-  }
-  existing.push(record);
-  await fs.writeFile(filePath, JSON.stringify(existing, null, 2), 'utf-8');
-}
-
-async function persistEnquiry(record: StoredEnquiry): Promise<void> {
-  try {
-    await appendEnquiryToFile(ENQUIRIES_FILE, record);
-    return;
-  } catch {
-    // Fallback to temp directory if app directory is read-only in production.
-  }
-
-  try {
-    await appendEnquiryToFile(TMP_ENQUIRIES_FILE, record);
-    return;
-  } catch {
-    memoryEnquiries.push(record);
-  }
-}
-
 async function createApp() {
   const app = express();
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '100kb' }));
 
   app.get('/health', (_req, res) => {
     res.status(200).json({ ok: true });
@@ -116,81 +42,21 @@ async function createApp() {
     res.json({
       ok: true,
       service: 'EXPOFUSION Project Desk',
-      email: 'contacts@expofusion.in',
+      email: process.env.ENQUIRY_TO_EMAIL || 'contacts@expofusion.in',
+      emailConfigured: isEmailServiceConfigured(),
     });
   });
 
   app.post('/api/enquiries', async (req, res) => {
-    try {
-      const body = (req.body || {}) as EnquiryPayload;
+    const forwarded = req.headers['x-forwarded-for'];
+    const clientIp =
+      typeof forwarded === 'string' && forwarded.length > 0
+        ? forwarded.split(',')[0].trim()
+        : req.ip || req.socket.remoteAddress || 'unknown';
 
-      const fullName = cleanString(body.fullName, 120);
-      const companyName = cleanString(body.companyName, 160);
-      const email = cleanString(body.email, 160);
-      const phone = cleanString(body.phone, 40);
-      const serviceRequired = cleanString(body.serviceRequired, 120);
-      const projectLocation = cleanString(body.projectLocation, 160);
-      const eventName = cleanString(body.eventName, 160);
-      const boothSize = cleanString(body.boothSize, 80);
-      const projectDetails = cleanString(body.projectDetails, 3000);
-
-      const fieldErrors: Record<string, string> = {};
-
-      if (fullName.length < 2) fieldErrors.fullName = 'Please enter your full name.';
-      if (companyName.length < 2) fieldErrors.companyName = 'Please enter your company name.';
-      if (!isValidEmail(email)) fieldErrors.email = 'Please enter a valid business email address.';
-      if (phone.replace(/[^0-9+]/g, '').length < 7) {
-        fieldErrors.phone = 'Please enter a valid contact phone number.';
-      }
-      if (!serviceRequired) fieldErrors.serviceRequired = 'Please select a service.';
-      if (projectLocation.length < 2) {
-        fieldErrors.projectLocation = 'Please enter the project city or venue.';
-      }
-      if (projectDetails.length < 10) {
-        fieldErrors.projectDetails = 'Please share a brief overview of your project requirements.';
-      }
-
-      if (Object.keys(fieldErrors).length > 0) {
-        res.status(400).json({
-          ok: false,
-          message: 'Please review the highlighted fields and try again.',
-          fieldErrors,
-        });
-        return;
-      }
-
-      const randomCode = Math.floor(1000 + Math.random() * 9000);
-      const referenceId = `EF-${new Date().getFullYear()}-${randomCode}`;
-      const record: StoredEnquiry = {
-        referenceId,
-        fullName,
-        companyName,
-        email,
-        phone,
-        serviceRequired,
-        projectLocation,
-        eventName,
-        boothSize,
-        projectDetails,
-        submittedAt: new Date().toISOString(),
-      };
-
-      await persistEnquiry(record);
-
-      res.status(201).json({
-        ok: true,
-        referenceId,
-        submittedAt: record.submittedAt,
-        recipientEmail: 'contacts@expofusion.in',
-        message: 'Your project brief has been logged with our project desk.',
-      });
-    } catch (error) {
-      console.error('Failed to process enquiry:', error);
-      res.status(500).json({
-        ok: false,
-        message: 'Unable to submit your enquiry right now. Please email contacts@expofusion.in directly.',
-      });
-    }
+    const result = await processEnquirySubmission(req.body, clientIp);
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(result.status).json(result.body);
   });
 
   app.use('/api', (_req, res) => {
