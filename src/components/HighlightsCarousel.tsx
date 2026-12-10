@@ -180,16 +180,16 @@ export const HighlightsCarousel: React.FC<HighlightsCarouselProps> = ({ onOpenPr
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#031C3E]">
                     <MediaImage
                       src={item.image}
-                      alt={`${item.client} at ${item.show}, ${item.location}`}
+                      alt={`${item.client} custom exhibition stall at ${item.show}, ${item.location} built by EXPOFUSION`}
                       fallbackTitle={item.show}
                       className="pointer-events-none h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
                   <div className="flex flex-col justify-between gap-1 border-b border-[#F5EFE4]/20 py-5 transition-colors duration-200 group-hover:border-[#DFC9A4] sm:flex-row sm:items-baseline">
-                    <p className="font-display text-[18px] font-medium text-[#FAF6EE]">
+                    <h3 className="font-display text-[18px] font-medium text-[#FAF6EE]">
                       {item.show}{' '}
                       <span className="font-normal text-[#DFC9A4]">· {item.location}</span>
-                    </p>
+                    </h3>
                     <p className="text-[13.5px] text-[#E6DBC8] tabular-nums">
                       {item.client} · {item.size}
                     </p>

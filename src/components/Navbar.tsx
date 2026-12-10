@@ -117,6 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onEnquireClick }) => {
               <a
                 key={section.id}
                 href={section.href}
+                title={section.label}
                 aria-current={isActive ? 'location' : undefined}
                 className={`group relative py-1.5 text-[12px] font-medium transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0268DA] xl:text-[12.5px] ${
                   isFrosted

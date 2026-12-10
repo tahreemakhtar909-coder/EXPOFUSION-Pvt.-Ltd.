@@ -197,6 +197,7 @@ async function createApp() {
     res.status(404).json({ ok: false, message: 'API endpoint not found.' });
   });
 
+  const publicDir = path.resolve(__dirname, 'public');
   const distDir = path.resolve(__dirname, 'dist');
   const distIndexFile = path.join(distDir, 'index.html');
   const hasDistBuild = existsSync(distIndexFile);
@@ -208,6 +209,24 @@ async function createApp() {
       ? false
       : process.env.NODE_ENV === 'development' ||
         (!hasDistBuild && process.env.NODE_ENV !== 'production');
+
+  const serveSeoFile = (fileName: string, contentType: string) => (_req: express.Request, res: express.Response) => {
+    const targetFile = isDevMode
+      ? path.join(publicDir, fileName)
+      : existsSync(path.join(distDir, fileName))
+        ? path.join(distDir, fileName)
+        : path.join(publicDir, fileName);
+
+    res.type(contentType);
+    res.sendFile(targetFile, (err) => {
+      if (err && !res.headersSent) {
+        res.status(404).send('Not found');
+      }
+    });
+  };
+
+  app.get('/robots.txt', serveSeoFile('robots.txt', 'text/plain; charset=utf-8'));
+  app.get('/sitemap.xml', serveSeoFile('sitemap.xml', 'application/xml; charset=utf-8'));
 
   if (isDevMode) {
     const { createServer: createViteServer } = await import('vite');

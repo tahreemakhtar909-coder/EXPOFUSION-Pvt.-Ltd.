@@ -99,7 +99,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                 >
                   <MediaImage
                     src={project.image}
-                    alt={project.title}
+                    alt={`${project.title} — ${project.category} in ${project.city}, ${project.country} by EXPOFUSION`}
                     fallbackTitle={project.title}
                     className={`h-full w-full object-cover ${
                       project.imagePosition || 'object-center'
@@ -262,7 +262,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
             <div className="aspect-[16/9] w-full bg-[#021734]">
               <MediaImage
                 src={activeModalProject.image}
-                alt={activeModalProject.title}
+                alt={`${activeModalProject.title} — ${activeModalProject.category} in ${activeModalProject.city}, ${activeModalProject.country} by EXPOFUSION`}
                 className={`h-full w-full object-cover ${
                   activeModalProject.imagePosition || 'object-center'
                 }`}

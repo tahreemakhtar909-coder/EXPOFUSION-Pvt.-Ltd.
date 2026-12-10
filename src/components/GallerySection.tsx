@@ -65,7 +65,7 @@ export const GallerySection: React.FC = () => {
                 ) : (
                   <MediaImage
                     src={item.image}
-                    alt={item.title}
+                    alt={`${item.title} — ${item.event} exhibition walkthrough in ${item.location} by EXPOFUSION`}
                     fallbackTitle={item.title}
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
@@ -144,7 +144,7 @@ export const GallerySection: React.FC = () => {
               ) : (
                 <MediaImage
                   src={activeReel.image}
-                  alt={activeReel.title}
+                  alt={`${activeReel.title} — ${activeReel.event} exhibition walkthrough in ${activeReel.location} by EXPOFUSION`}
                   className="aspect-video w-full object-cover"
                 />
               )}

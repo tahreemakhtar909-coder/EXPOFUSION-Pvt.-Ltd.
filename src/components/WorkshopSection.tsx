@@ -185,7 +185,7 @@ export const WorkshopSection: React.FC = () => {
                 >
                   <MediaImage
                     src={photo.src}
-                    alt={photo.title}
+                    alt={`${photo.title} — ${photo.category} at EXPOFUSION fabrication workshop`}
                     fallbackTitle={photo.title}
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
@@ -228,7 +228,7 @@ export const WorkshopSection: React.FC = () => {
               >
                 <MediaImage
                   src={photo.src}
-                  alt={photo.title}
+                  alt={`${photo.title} — ${photo.category} at EXPOFUSION fabrication workshop`}
                   fallbackTitle={photo.title}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
@@ -308,7 +308,7 @@ export const WorkshopSection: React.FC = () => {
             <div className="relative flex flex-1 items-center justify-center bg-[#021229] p-2 sm:p-4">
               <MediaImage
                 src={activePhoto.src}
-                alt={activePhoto.title}
+                alt={`${activePhoto.title} — ${activePhoto.category} at EXPOFUSION fabrication workshop`}
                 fallbackTitle={activePhoto.title}
                 className="max-h-[64vh] w-full object-contain"
               />

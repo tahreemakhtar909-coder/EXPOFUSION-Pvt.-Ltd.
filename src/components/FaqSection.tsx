@@ -21,32 +21,36 @@ export const FaqSection: React.FC = () => {
             const isOpen = openIndex === idx;
             return (
               <div key={faq.question}>
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="group flex w-full items-center justify-between gap-6 py-6 text-left transition-colors cursor-pointer"
-                >
-                  <span className="font-display text-[16.5px] sm:text-[18px] font-medium text-[#FAF6EE] transition-colors group-hover:text-[#DFC9A4]">
-                    {faq.question}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
-                      isOpen
-                        ? 'bg-[#F5EFE4] text-[#042A5A]'
-                        : 'bg-[#031C3E] text-[#DFC9A4] group-hover:bg-[#F5EFE4] group-hover:text-[#042A5A]'
-                    }`}
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="group flex w-full items-center justify-between gap-6 py-6 text-left transition-colors cursor-pointer"
                   >
-                    {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                  </span>
-                </button>
+                    <span className="font-display text-[16.5px] sm:text-[18px] font-medium text-[#FAF6EE] transition-colors group-hover:text-[#DFC9A4]">
+                      {faq.question}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
+                        isOpen
+                          ? 'bg-[#F5EFE4] text-[#042A5A]'
+                          : 'bg-[#031C3E] text-[#DFC9A4] group-hover:bg-[#F5EFE4] group-hover:text-[#042A5A]'
+                      }`}
+                    >
+                      {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                    </span>
+                  </button>
+                </h3>
 
-                {isOpen && (
-                  <div className="pb-6 pr-12 text-[15px] leading-[1.75] text-[#E6DBC8]">
-                    {faq.answer}
-                  </div>
-                )}
+                <div
+                  className={
+                    isOpen ? 'pb-6 pr-12 text-[15px] leading-[1.75] text-[#E6DBC8]' : 'hidden'
+                  }
+                >
+                  {faq.answer}
+                </div>
               </div>
             );
           })}

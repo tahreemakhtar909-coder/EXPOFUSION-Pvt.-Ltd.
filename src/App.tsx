@@ -47,6 +47,24 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    const canonicalHref = showWhatsAppPage
+      ? 'https://www.expofusion.in/whatsapp'
+      : 'https://www.expofusion.in/';
+    document.title = showWhatsAppPage
+      ? 'WhatsApp Project Desk | EXPOFUSION'
+      : 'EXPOFUSION | Official Exhibition & Event Company Website';
+
+    const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalLink) {
+      canonicalLink.href = canonicalHref;
+    }
+    const ogUrlMeta = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrlMeta) {
+      ogUrlMeta.content = canonicalHref;
+    }
+  }, [showWhatsAppPage]);
+
 
   const closeWhatsAppPage = useCallback((scrollToSectionId?: string) => {
     if (window.location.pathname.startsWith('/whatsapp') || window.location.hash === '#whatsapp') {

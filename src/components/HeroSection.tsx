@@ -53,12 +53,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onDiscussClick }) => {
       {/* Hero Editorial Foreground */}
       <div className="relative z-10 mx-auto w-full max-w-[1380px] px-6 pt-32 pb-12 sm:pb-16 md:px-10">
         <div className="max-w-4xl">
-          <p className="text-[13px] font-medium tracking-[0.04em] text-[#DFC9A4]">
-            Exhibition Design · Corporate Events · Spatial Fabrication
-          </p>
-
-          <h1 className="mt-5 text-balance font-display text-[clamp(2.4rem,5.2vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.035em] text-[#FAF6EE]">
-            {BRAND.tagline}
+          <h1>
+            <span className="block text-[13px] font-medium tracking-[0.04em] text-[#DFC9A4]">
+              EXPOFUSION · Exhibition Design · Corporate Events · Spatial Fabrication
+            </span>
+            <span className="mt-5 block text-balance font-display text-[clamp(2.4rem,5.2vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.035em] text-[#FAF6EE]">
+              {BRAND.tagline}
+            </span>
           </h1>
 
           <p className="mt-6 max-w-2xl text-[15.5px] sm:text-[17px] leading-[1.65] text-[#E6DBC8]">
