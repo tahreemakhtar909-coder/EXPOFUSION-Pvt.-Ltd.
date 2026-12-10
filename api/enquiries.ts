@@ -1,6 +1,5 @@
 import crypto from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import nodemailer from 'nodemailer';
 
 export interface EnquiryInput {
   fullName?: unknown;
@@ -12,7 +11,7 @@ export interface EnquiryInput {
   eventName?: unknown;
   boothSize?: unknown;
   projectDetails?: unknown;
-  website?: unknown;
+  efHpCheck?: unknown;
 }
 
 export interface ValidatedEnquiry {
@@ -53,10 +52,12 @@ interface VercelResponse extends ServerResponse {
 }
 
 const DEFAULT_RECIPIENT_EMAIL = 'contacts@expofusion.in';
+const DEFAULT_FROM_EMAIL = 'EXPOFUSION Website <noreply@expofusion.in>';
 const RESEND_FALLBACK_FROM = 'EXPOFUSION Website <onboarding@resend.dev>';
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const MAX_BODY_BYTES = 100 * 1024;
+const RESEND_TIMEOUT_MS = 14000;
 
 const ipRequestTimestamps = new Map<string, number[]>();
 
@@ -117,7 +118,7 @@ export function validateEnquiryPayload(payload: EnquiryInput): {
   fieldErrors?: Record<string, string>;
   isSpamBot?: boolean;
 } {
-  if (typeof payload.website === 'string' && payload.website.trim().length > 0) {
+  if (typeof payload.efHpCheck === 'string' && payload.efHpCheck.trim().length > 0) {
     return { isSpamBot: true };
   }
 
@@ -197,7 +198,7 @@ function buildEmailContent(enquiry: ValidatedEnquiry): {
     `Company Name:      ${enquiry.companyName}`,
     `Email Address:     ${enquiry.email}`,
     `Phone Number:      ${enquiry.phone}`,
-    `Service / Type:    ${enquiry.serviceRequired}`,
+    `Service Required:  ${enquiry.serviceRequired}`,
     `Project Location:  ${enquiry.projectLocation}`,
     `Event / Show Name: ${enquiry.eventName || 'Not specified'}`,
     `Approx Booth Size: ${enquiry.boothSize || 'Not specified'}`,
@@ -213,7 +214,7 @@ function buildEmailContent(enquiry: ValidatedEnquiry): {
     ['Company Name', enquiry.companyName],
     ['Email Address', enquiry.email],
     ['Phone Number', enquiry.phone],
-    ['Service / Event Type', enquiry.serviceRequired],
+    ['Service Required', enquiry.serviceRequired],
     ['Project Location', enquiry.projectLocation],
     ['Event / Exhibition Name', enquiry.eventName || 'Not specified'],
     ['Approximate Booth Size', enquiry.boothSize || 'Not specified'],
@@ -273,30 +274,15 @@ function readEnv(name: string): string {
 }
 
 function readResendApiKey(): string {
-  const cleaned = readEnv('RESEND_API_KEY')
+  return readEnv('RESEND_API_KEY')
     .replace(/^RESEND_API_KEY\s*=\s*/i, '')
     .replace(/^["']|["']$/g, '')
     .replace(/^Bearer\s+/i, '')
     .replace(/[\r\n\s]+/g, '');
-  return cleaned;
 }
 
 export function isEmailServiceConfigured(): boolean {
-  const hasResend = Boolean(readResendApiKey());
-  const hasSmtp = Boolean(
-    readEnv('SMTP_HOST') && readEnv('SMTP_USER') && readEnv('SMTP_PASS')
-  );
-  return hasResend || hasSmtp;
-}
-
-function extractResendTestingRecipient(errorMessage?: string): string | null {
-  if (!errorMessage) return null;
-  const match = errorMessage.match(
-    /your own email address \(([^\s@()]+@[^\s@()]+\.[^\s@()]+)\)/i
-  );
-  if (!match?.[1]) return null;
-  const candidate = match[1].trim();
-  return isValidEmail(candidate) ? candidate : null;
+  return Boolean(readResendApiKey());
 }
 
 async function postToResendApi(
@@ -320,6 +306,7 @@ async function postToResendApi(
       html: content.html,
       text: content.text,
     }),
+    signal: AbortSignal.timeout(RESEND_TIMEOUT_MS),
   });
 
   const payload = (await response.json().catch(() => ({}))) as {
@@ -342,15 +329,10 @@ async function postToResendApi(
 async function sendViaResend(
   enquiry: ValidatedEnquiry,
   recipientEmail: string
-): Promise<{
-  provider: 'resend';
-  messageId: string;
-  deliveredTo: string;
-  sandboxFallback: boolean;
-}> {
+): Promise<{ messageId: string; deliveredTo: string }> {
   const apiKey = readResendApiKey();
   const configuredFrom = readEnv('ENQUIRY_FROM_EMAIL');
-  const primaryFrom = configuredFrom || RESEND_FALLBACK_FROM;
+  const primaryFrom = configuredFrom || DEFAULT_FROM_EMAIL;
   const content = buildEmailContent(enquiry);
 
   const firstAttempt = await postToResendApi(
@@ -363,126 +345,36 @@ async function sendViaResend(
 
   if (firstAttempt.ok && firstAttempt.id) {
     return {
-      provider: 'resend',
       messageId: firstAttempt.id,
       deliveredTo: recipientEmail,
-      sandboxFallback: false,
     };
   }
 
-  let latestError = firstAttempt.errorMessage;
+  let latestError = firstAttempt.errorMessage || 'Unknown Resend error';
   const isUnverifiedDomain =
     primaryFrom !== RESEND_FALLBACK_FROM &&
-    Boolean(latestError?.toLowerCase().includes('domain is not verified'));
+    latestError.toLowerCase().includes('domain is not verified');
 
   if (isUnverifiedDomain) {
-    console.warn(
-      `Resend sender "${primaryFrom}" is not verified yet; retrying with Resend onboarding sender.`
-    );
-    const onboardingAttempt = await postToResendApi(
+    const fallbackAttempt = await postToResendApi(
       apiKey,
       RESEND_FALLBACK_FROM,
       recipientEmail,
       enquiry,
       content
     );
-    if (onboardingAttempt.ok && onboardingAttempt.id) {
+
+    if (fallbackAttempt.ok && fallbackAttempt.id) {
       return {
-        provider: 'resend',
-        messageId: onboardingAttempt.id,
+        messageId: fallbackAttempt.id,
         deliveredTo: recipientEmail,
-        sandboxFallback: false,
-      };
-    }
-    latestError = onboardingAttempt.errorMessage;
-  }
-
-  const sandboxOwnerEmail = extractResendTestingRecipient(latestError);
-  if (sandboxOwnerEmail && sandboxOwnerEmail.toLowerCase() !== recipientEmail.toLowerCase()) {
-    console.warn(
-      `Resend sandbox restriction active for "${recipientEmail}"; delivering enquiry ${enquiry.referenceId} to Resend account owner "${sandboxOwnerEmail}". Verify expofusion.in at resend.com/domains to deliver directly to ${recipientEmail}.`
-    );
-
-    const sandboxNoticeText = `NOTE: Resend domain verification for expofusion.in is still pending, so this enquiry (intended for ${recipientEmail}) was routed to your verified Resend account email.\n\n`;
-    const sandboxNoticeHtml = `<div style="max-width:680px;margin:0 auto 14px;padding:12px 16px;background:#fff8e6;border:1px solid #dfc9a4;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#042A5A;"><strong>Action needed for direct delivery:</strong> Verify <code>expofusion.in</code> at <code>resend.com/domains</code> and set <code>ENQUIRY_FROM_EMAIL</code> to <code>EXPOFUSION Website &lt;noreply@expofusion.in&gt;</code> so enquiries deliver directly to <strong>${escapeHtml(recipientEmail)}</strong>.</div>`;
-
-    const sandboxAttempt = await postToResendApi(
-      apiKey,
-      RESEND_FALLBACK_FROM,
-      sandboxOwnerEmail,
-      enquiry,
-      {
-        subject: content.subject,
-        text: sandboxNoticeText + content.text,
-        html: sandboxNoticeHtml + content.html,
-      }
-    );
-
-    if (sandboxAttempt.ok && sandboxAttempt.id) {
-      return {
-        provider: 'resend',
-        messageId: sandboxAttempt.id,
-        deliveredTo: sandboxOwnerEmail,
-        sandboxFallback: true,
       };
     }
 
-    latestError = sandboxAttempt.errorMessage;
+    latestError = fallbackAttempt.errorMessage || latestError;
   }
 
   throw new Error(`Resend delivery failed: ${latestError}`);
-}
-
-async function sendViaSmtp(
-  enquiry: ValidatedEnquiry,
-  recipientEmail: string
-): Promise<{
-  provider: 'smtp';
-  messageId: string;
-  deliveredTo: string;
-  sandboxFallback: boolean;
-}> {
-  const host = readEnv('SMTP_HOST');
-  const port = Number(readEnv('SMTP_PORT')) || 465;
-  const secureEnv = readEnv('SMTP_SECURE');
-  const secure =
-    secureEnv !== '' ? secureEnv.toLowerCase() === 'true' : port === 465;
-  const user = readEnv('SMTP_USER');
-  const pass = readEnv('SMTP_PASS');
-  const fromAddress =
-    readEnv('ENQUIRY_FROM_EMAIL') || `"EXPOFUSION Website" <${user}>`;
-
-  const transporter = nodemailer.createTransport({
-    host,
-    port,
-    secure,
-    auth: { user, pass },
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 15000,
-  });
-
-  const { subject, text, html } = buildEmailContent(enquiry);
-
-  const info = await transporter.sendMail({
-    from: fromAddress,
-    to: recipientEmail,
-    replyTo: enquiry.email,
-    subject,
-    text,
-    html,
-  });
-
-  if (!info.messageId) {
-    throw new Error('SMTP server did not return a delivery confirmation ID.');
-  }
-
-  return {
-    provider: 'smtp',
-    messageId: info.messageId,
-    deliveredTo: recipientEmail,
-    sandboxFallback: false,
-  };
 }
 
 export async function processEnquirySubmission(
@@ -536,14 +428,9 @@ export async function processEnquirySubmission(
 
   const recipientEmail = readEnv('ENQUIRY_TO_EMAIL') || DEFAULT_RECIPIENT_EMAIL;
 
-  const hasResend = Boolean(readResendApiKey());
-  const hasSmtp = Boolean(
-    readEnv('SMTP_HOST') && readEnv('SMTP_USER') && readEnv('SMTP_PASS')
-  );
-
-  if (!hasResend && !hasSmtp) {
+  if (!isEmailServiceConfigured()) {
     console.warn(
-      'Enquiry email rejected: configure RESEND_API_KEY or SMTP_HOST/SMTP_USER/SMTP_PASS in server environment variables.'
+      'Enquiry email rejected: RESEND_API_KEY is missing from server environment variables.'
     );
     return {
       status: 503,
@@ -551,31 +438,13 @@ export async function processEnquirySubmission(
         ok: false,
         emailSent: false,
         code: 'EMAIL_NOT_CONFIGURED',
-        message: `Email delivery is not configured on the server yet. Please contact us directly at ${recipientEmail} while server mail credentials are being set up.`,
+        message: `Email delivery is not configured on the server yet. Please contact us directly at ${recipientEmail} while RESEND_API_KEY is being configured.`,
       },
     };
   }
 
   try {
-    let delivery: {
-      deliveredTo: string;
-      sandboxFallback: boolean;
-    };
-
-    if (hasResend) {
-      try {
-        delivery = await sendViaResend(validation.data, recipientEmail);
-      } catch (resendError) {
-        if (hasSmtp) {
-          console.warn('Resend failed; falling back to configured SMTP server:', resendError);
-          delivery = await sendViaSmtp(validation.data, recipientEmail);
-        } else {
-          throw resendError;
-        }
-      }
-    } else {
-      delivery = await sendViaSmtp(validation.data, recipientEmail);
-    }
+    const delivery = await sendViaResend(validation.data, recipientEmail);
 
     return {
       status: 201,
@@ -612,9 +481,9 @@ export async function processEnquirySubmission(
             ? 'SENDER_DOMAIN_UNVERIFIED'
             : 'EMAIL_DELIVERY_FAILED',
         message: isInvalidApiKey
-          ? `Email service authentication failed on the server. Please verify the RESEND_API_KEY secret (no quotes or spaces) or email ${recipientEmail} directly.`
+          ? `Email service authentication failed on the server. Please verify RESEND_API_KEY in Vercel Environment Variables or email ${recipientEmail} directly.`
           : needsDomainVerification
-            ? `Our mail sender domain is pending verification. Please email your brief directly to ${recipientEmail} while domain verification completes.`
+            ? `Email delivery to ${recipientEmail} requires verifying the expofusion.in domain in Resend. Please try again shortly or email ${recipientEmail} directly.`
             : `We could not send your enquiry email right now. Please try again shortly or email ${recipientEmail} directly.`,
       },
     };
@@ -696,11 +565,15 @@ function extractClientIp(req: VercelRequest): string {
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   if (req.method === 'GET') {
+    const recipientEmail = readEnv('ENQUIRY_TO_EMAIL') || DEFAULT_RECIPIENT_EMAIL;
+    const resendConfigured = isEmailServiceConfigured();
     sendJson(res, 200, {
       ok: true,
       service: 'EXPOFUSION Project Desk',
-      email: process.env.ENQUIRY_TO_EMAIL || DEFAULT_RECIPIENT_EMAIL,
-      emailConfigured: isEmailServiceConfigured(),
+      recipientEmail,
+      email: recipientEmail,
+      resendConfigured,
+      emailConfigured: resendConfigured,
     });
     return;
   }

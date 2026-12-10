@@ -19,7 +19,7 @@ interface FormState {
   eventName: string;
   boothSize: string;
   projectDetails: string;
-  website: string;
+  efHpCheck: string;
 }
 
 const INITIAL_FORM: FormState = {
@@ -32,7 +32,7 @@ const INITIAL_FORM: FormState = {
   eventName: '',
   boothSize: '',
   projectDetails: '',
-  website: '',
+  efHpCheck: '',
 };
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
@@ -62,6 +62,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       const value = e.target.value;
       setForm((prev) => ({ ...prev, [field]: value }));
+      if (submitError) {
+        setSubmitError('');
+      }
       if (fieldErrors[field]) {
         setFieldErrors((prev) => {
           const next = { ...prev };
@@ -290,13 +293,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <form onSubmit={handleSubmit} noValidate>
                   <input
                     type="text"
-                    name="website"
-                    value={form.website}
-                    onChange={updateField('website')}
+                    name="ef_hp_check"
+                    value={form.efHpCheck}
+                    onChange={updateField('efHpCheck')}
                     tabIndex={-1}
-                    autoComplete="off"
+                    autoComplete="new-password"
                     aria-hidden="true"
-                    className="sr-only"
+                    hidden
                   />
                   <div className="mb-7 border-b border-[#F5EFE4]/18 pb-5">
                     <h3 className="font-display text-[21px] font-medium text-[#FAF6EE]">

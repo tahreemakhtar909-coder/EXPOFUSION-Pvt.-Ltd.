@@ -38,14 +38,22 @@ async function createApp() {
     res.status(200).json({ ok: true });
   });
 
-  app.get('/api/enquiries/health', (_req, res) => {
+  const enquiryHealthHandler = (_req: express.Request, res: express.Response) => {
+    const recipientEmail = process.env.ENQUIRY_TO_EMAIL || 'contacts@expofusion.in';
+    const resendConfigured = isEmailServiceConfigured();
+    res.setHeader('Cache-Control', 'no-store');
     res.json({
       ok: true,
       service: 'EXPOFUSION Project Desk',
-      email: process.env.ENQUIRY_TO_EMAIL || 'contacts@expofusion.in',
-      emailConfigured: isEmailServiceConfigured(),
+      recipientEmail,
+      email: recipientEmail,
+      resendConfigured,
+      emailConfigured: resendConfigured,
     });
-  });
+  };
+
+  app.get('/api/enquiries', enquiryHealthHandler);
+  app.get('/api/enquiries/health', enquiryHealthHandler);
 
   app.post('/api/enquiries', async (req, res) => {
     const forwarded = req.headers['x-forwarded-for'];
