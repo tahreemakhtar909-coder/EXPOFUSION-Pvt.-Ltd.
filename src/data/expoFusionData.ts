@@ -137,7 +137,7 @@ export const BRAND = {
     { display: '+91 95993 70754', href: 'tel:+919599370754' },
     { display: '+91 62321 43847', href: 'tel:+916232143847' },
   ],
-  whatsapp: '919315353360',
+  whatsapp: '916232143847',
   instagram: 'https://www.instagram.com/expofusion.in',
   instagramHandle: '@expofusion.in',
   tagline: 'Creating Experiences. Building Extraordinary Spaces.',
