@@ -127,7 +127,7 @@ export interface WorkshopPhoto {
 
 export const BRAND = {
   name: 'EXPOFUSION',
-  legalName: 'EXPOFUSION Pvt. Ltd',
+  legalName: 'EXPOFUSION Pvt. Ltd.',
   email: 'contacts@expofusion.in',
   phone: '+91 93153 53360',
   phoneHref: 'tel:+919315353360',
