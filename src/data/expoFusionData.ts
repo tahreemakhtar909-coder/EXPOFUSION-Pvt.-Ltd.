@@ -3,7 +3,6 @@ import portfolioArfinImg from '../assets/images/regenerated_image_1796854866684.
 import portfolioSilkonImg from '../assets/images/regenerated_image_1796854868397.jpg';
 import portfolioSchneiderImg from '../assets/images/regenerated_image_1796854870279.jpg';
 import portfolioBenqImg from '../assets/images/regenerated_image_1796854872144.jpg';
-import portfolioOsgImg from '../assets/images/regenerated_image_1796854874008.jpg';
 import portfolioUltratechImg from '../assets/images/regenerated_image_1796854875597.jpg';
 import portfolioSupremeImg from '../assets/images/regenerated_image_1796854877169.jpg';
 import portfolioOutlookImg from '../assets/images/regenerated_image_1796863591719.jpg';
@@ -654,23 +653,6 @@ export const PROJECTS: ProjectItem[] = [
     image: portfolioBenqImg,
     summary:
       'Teal-and-white open portal pavilion integrating backlit hardware specification walls, large-format interactive display bays, and a spacious visitor briefing zone.',
-  },
-  {
-    id: 'p3',
-    title: 'OSG — Aerospace Solutions Island Stand',
-    client: 'OSG',
-    city: 'Dubai',
-    country: 'UAE',
-    region: 'International',
-    category: 'Exhibition Stalls',
-    industry: 'Aerospace & Precision Tooling',
-    sqm: 36,
-    year: 2026,
-    scope: 'Design, 3D acrylic signage, backlit graphics, demo counters',
-    image: portfolioOsgImg,
-    imagePosition: 'object-[50%_24%]',
-    summary:
-      'Island aisle stand pairing 3D illuminated OSG logo lettering with a full-height backlit aerospace lightbox wall and tiered blue-lit product demonstration plinths.',
   },
   {
     id: 'p7',
