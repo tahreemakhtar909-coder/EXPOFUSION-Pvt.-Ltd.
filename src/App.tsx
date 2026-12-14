@@ -53,7 +53,7 @@ export default function App() {
       : 'https://www.expofusion.in/';
     document.title = showWhatsAppPage
       ? 'WhatsApp Project Desk | EXPOFUSION'
-      : 'EXPOFUSION | Official Exhibition & Event Company Website';
+      : 'EXPOFUSION';
 
     const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonicalLink) {
@@ -162,7 +162,7 @@ export default function App() {
           href={getWhatsAppUrl()}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp with EXPOFUSION (+91 93153 53360)"
+          aria-label="Chat on WhatsApp with EXPOFUSION (+91 62321 43847)"
           title="Chat with EXPOFUSION on WhatsApp"
           className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/80 bg-[#25D366] text-white shadow-lg transition-transform duration-200 hover:scale-105 hover:bg-[#189E4A]"
         >

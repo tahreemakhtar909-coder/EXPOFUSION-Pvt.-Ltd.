@@ -106,7 +106,7 @@ export const WhatsAppRedirectPage: React.FC<WhatsAppRedirectPageProps> = ({
                   WhatsApp Contact Number
                 </span>
                 <span className="mt-0.5 block font-display text-lg font-bold text-[#FAF6EE]">
-                  {BRAND.phone}
+                  {BRAND.whatsappDisplay}
                 </span>
               </div>
             </div>
@@ -120,14 +120,14 @@ export const WhatsAppRedirectPage: React.FC<WhatsAppRedirectPageProps> = ({
                   </p>
                   <p className="mt-1 text-sm text-[#E6DBC8]">
                     Review or customize your opening message below, then click to launch WhatsApp
-                    directly with <span className="font-semibold text-[#FAF6EE]">{BRAND.phone}</span>.
+                    directly with <span className="font-semibold text-[#FAF6EE]">{BRAND.whatsappDisplay}</span>.
                   </p>
                 </div>
 
                 <div className="flex shrink-0 flex-wrap items-center gap-2.5">
                   <button
                     type="button"
-                    onClick={() => handleCopy(BRAND.phone, 'phone')}
+                    onClick={() => handleCopy(BRAND.whatsappDisplay, 'phone')}
                     className="inline-flex items-center gap-1.5 border border-[#F5EFE4]/25 bg-[#042A5A] px-3.5 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FAF6EE] transition-colors hover:border-[#F5EFE4] hover:bg-[#F5EFE4] hover:text-[#042A5A] cursor-pointer"
                   >
                     {copiedField === 'phone' ? (
@@ -144,7 +144,7 @@ export const WhatsAppRedirectPage: React.FC<WhatsAppRedirectPageProps> = ({
                   </button>
 
                   <a
-                    href={BRAND.phoneHref}
+                    href={BRAND.whatsappTelHref}
                     className="inline-flex items-center gap-1.5 border border-[#F5EFE4]/25 bg-[#042A5A] px-3.5 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FAF6EE] transition-colors hover:border-[#F5EFE4] hover:bg-[#F5EFE4] hover:text-[#042A5A]"
                   >
                     <Phone className="h-3.5 w-3.5" aria-hidden="true" />
@@ -228,7 +228,7 @@ export const WhatsAppRedirectPage: React.FC<WhatsAppRedirectPageProps> = ({
                 />
                 <p className="mt-2 text-xs text-[#E6DBC8]/85">
                   Clicking the button below opens WhatsApp with this message pre-filled for{' '}
-                  <span className="font-semibold text-[#FAF6EE]">{BRAND.phone}</span>.
+                  <span className="font-semibold text-[#FAF6EE]">{BRAND.whatsappDisplay}</span>.
                 </p>
               </div>
 
@@ -287,7 +287,7 @@ export const WhatsAppRedirectPage: React.FC<WhatsAppRedirectPageProps> = ({
             &copy; {new Date().getFullYear()} {BRAND.legalName}
           </span>
           <span>
-            WhatsApp Project Desk: {BRAND.phone} &middot; {BRAND.email}
+            WhatsApp Project Desk: {BRAND.whatsappDisplay} &middot; {BRAND.email}
           </span>
         </div>
       </footer>
