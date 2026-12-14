@@ -225,8 +225,8 @@ function buildEmailContent(enquiry: ValidatedEnquiry): {
     .map(
       ([label, value]) => `
       <tr>
-        <td style="padding:10px 14px;border-bottom:1px solid #e6dbc8;font-weight:600;color:#042A5A;width:210px;vertical-align:top;">${escapeHtml(label)}</td>
-        <td style="padding:10px 14px;border-bottom:1px solid #e6dbc8;color:#1b2c44;vertical-align:top;">${escapeHtml(value)}</td>
+        <td style="padding:10px 14px;border-bottom:1px solid #DDD0BA;font-weight:600;color:#042A5A;width:210px;vertical-align:top;">${escapeHtml(label)}</td>
+        <td style="padding:10px 14px;border-bottom:1px solid #DDD0BA;color:#1b2c44;vertical-align:top;">${escapeHtml(value)}</td>
       </tr>`
     )
     .join('');
@@ -234,17 +234,17 @@ function buildEmailContent(enquiry: ValidatedEnquiry): {
   const safeDetailsHtml = escapeHtml(enquiry.projectDetails).replace(/\n/g, '<br />');
 
   const html = `
-  <div style="font-family:Arial,Helvetica,sans-serif;background:#F5EFE4;padding:24px;color:#042A5A;">
-    <div style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #dfd4c0;">
-      <div style="background:#042A5A;padding:20px 24px;color:#FAF6EE;">
-        <p style="margin:0;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#DFC9A4;">EXPOFUSION Website Enquiry</p>
-        <h1 style="margin:6px 0 0;font-size:20px;font-weight:600;color:#FAF6EE;">New Project Brief (${escapeHtml(enquiry.referenceId)})</h1>
+  <div style="font-family:Arial,Helvetica,sans-serif;background:#E8DCC8;padding:24px;color:#042A5A;">
+    <div style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #D4C6AE;">
+      <div style="background:#042A5A;padding:20px 24px;color:#F3ECE0;">
+        <p style="margin:0;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#D4BA92;">EXPOFUSION Website Enquiry</p>
+        <h1 style="margin:6px 0 0;font-size:20px;font-weight:600;color:#F3ECE0;">New Project Brief (${escapeHtml(enquiry.referenceId)})</h1>
       </div>
       <div style="padding:20px 24px;">
         <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;">
           ${tableRowsHtml}
         </table>
-        <div style="margin-top:20px;padding:16px;background:#FAF6EE;border:1px solid #e6dbc8;">
+        <div style="margin-top:20px;padding:16px;background:#F3ECE0;border:1px solid #DDD0BA;">
           <p style="margin:0 0 8px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:#042A5A;">Project Details</p>
           <p style="margin:0;font-size:14px;line-height:1.65;color:#1b2c44;">${safeDetailsHtml}</p>
         </div>

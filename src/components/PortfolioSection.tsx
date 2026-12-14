@@ -60,7 +60,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
 
             {/* Minimal Studio Underline Filter Tabs */}
             <div
-              className="flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-[#F5EFE4]/18"
+              className="flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-[#E8DCC8]/18"
               role="group"
               aria-label="Filter projects by category or region"
             >
@@ -72,14 +72,14 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                     type="button"
                     onClick={() => setActiveFilter(filter)}
                     className={`relative pb-3 text-[14px] font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-                      isActive ? 'text-[#FAF6EE]' : 'text-[#E6DBC8]/75 hover:text-[#FAF6EE]'
+                      isActive ? 'text-[#F3ECE0]' : 'text-[#DDD0BA]/75 hover:text-[#F3ECE0]'
                     }`}
                   >
                     {filter}
                     {isActive && (
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-0 -bottom-px h-[2px] bg-[#DFC9A4]"
+                        className="absolute inset-x-0 -bottom-px h-[2px] bg-[#D4BA92]"
                       />
                     )}
                   </button>
@@ -95,7 +95,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectProjectModalId(project.id)}
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#021734] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DFC9A4]"
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#021734] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4BA92]"
                 >
                   <MediaImage
                     src={project.image}
@@ -107,39 +107,39 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   />
                 </button>
 
-                <div className="flex flex-1 flex-col justify-between border-b border-[#F5EFE4]/18 pt-5 pb-6 transition-colors duration-200 group-hover:border-[#DFC9A4]">
+                <div className="flex flex-1 flex-col justify-between border-b border-[#E8DCC8]/18 pt-5 pb-6 transition-colors duration-200 group-hover:border-[#D4BA92]">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-[#E6DBC8]/85">
-                      <span className="font-medium text-[#DFC9A4]">{project.category}</span>
-                      <span aria-hidden="true" className="text-[#F5EFE4]/35">
+                    <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-[#DDD0BA]/85">
+                      <span className="font-medium text-[#D4BA92]">{project.category}</span>
+                      <span aria-hidden="true" className="text-[#E8DCC8]/35">
                         ·
                       </span>
                       <span>
                         {project.city}, {project.country}
                       </span>
-                      <span aria-hidden="true" className="text-[#F5EFE4]/35">
+                      <span aria-hidden="true" className="text-[#E8DCC8]/35">
                         ·
                       </span>
                       <span className="tabular-nums">{project.year}</span>
                     </div>
 
-                    <h3 className="mt-2 font-display text-[19px] font-medium leading-snug text-[#FAF6EE]">
+                    <h3 className="mt-2 font-display text-[19px] font-medium leading-snug text-[#F3ECE0]">
                       <button
                         type="button"
                         onClick={() => onSelectProjectModalId(project.id)}
-                        className="text-left transition-colors hover:text-[#DFC9A4] cursor-pointer"
+                        className="text-left transition-colors hover:text-[#D4BA92] cursor-pointer"
                       >
                         {project.title}
                       </button>
                     </h3>
 
-                    <p className="mt-2.5 line-clamp-2 text-[14px] leading-[1.65] text-[#E6DBC8]">
+                    <p className="mt-2.5 line-clamp-2 text-[14px] leading-[1.65] text-[#DDD0BA]">
                       {project.summary}
                     </p>
                   </div>
 
                   <div className="mt-5 flex items-center justify-between text-[13px]">
-                    <span className="font-medium text-[#FAF6EE] tabular-nums">
+                    <span className="font-medium text-[#F3ECE0] tabular-nums">
                       {project.sqm.toLocaleString()}{' '}
                       {project.category === 'Corporate Events' ? 'Delegates' : 'SQM'}
                     </span>
@@ -147,7 +147,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectProjectModalId(project.id)}
-                      className="inline-flex items-center gap-1 font-medium text-[#FAF6EE] transition-colors group-hover:text-[#DFC9A4] cursor-pointer"
+                      className="inline-flex items-center gap-1 font-medium text-[#F3ECE0] transition-colors group-hover:text-[#D4BA92] cursor-pointer"
                     >
                       <span>Case study</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -159,11 +159,11 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
           </div>
 
           {/* Expandable Editorial Capabilities Note */}
-          <div className="mt-20 border-t border-[#F5EFE4]/18 pt-10">
-            <h3 className="font-display text-[20px] font-medium text-[#FAF6EE]">
+          <div className="mt-20 border-t border-[#E8DCC8]/18 pt-10">
+            <h3 className="font-display text-[20px] font-medium text-[#F3ECE0]">
               What Makes EXPOFUSION an Integrated Exhibition Partner?
             </h3>
-            <div className="mt-3 max-w-4xl space-y-3 text-[14.5px] leading-[1.75] text-[#E6DBC8]">
+            <div className="mt-3 max-w-4xl space-y-3 text-[14.5px] leading-[1.75] text-[#DDD0BA]">
               <p>
                 Whether you need custom exhibition stall design in Mumbai or Delhi NCR, a corporate
                 conference stage in Hyderabad or Bengaluru, or a multi-country touring pavilion in
@@ -192,7 +192,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
             <button
               type="button"
               onClick={() => setSeoExpanded((prev) => !prev)}
-              className="mt-4 inline-flex items-center gap-1.5 border-b border-[#DFC9A4]/55 pb-0.5 text-[13.5px] font-medium text-[#DFC9A4] transition-colors hover:border-[#FAF6EE] hover:text-[#FAF6EE] cursor-pointer"
+              className="mt-4 inline-flex items-center gap-1.5 border-b border-[#D4BA92]/55 pb-0.5 text-[13.5px] font-medium text-[#D4BA92] transition-colors hover:border-[#F3ECE0] hover:text-[#F3ECE0] cursor-pointer"
             >
               <span>{seoExpanded ? 'Show less' : 'Read more'}</span>
               {seoExpanded ? (
@@ -206,7 +206,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
       </section>
 
       {/* Deep Logo Navy Production Standard Band */}
-      <section className="relative isolate overflow-hidden border-t border-[#F5EFE4]/15 bg-[#021734] py-24 text-[#FAF6EE] lg:py-28">
+      <section className="relative isolate overflow-hidden border-t border-[#E8DCC8]/15 bg-[#021734] py-24 text-[#F3ECE0] lg:py-28">
         <div className="absolute inset-0 opacity-25">
           <MediaImage
             src="/images/expofusion/realHall1.jpg"
@@ -217,19 +217,19 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
         <div className="absolute inset-0 bg-gradient-to-r from-[#021734]/95 via-[#042A5A]/80 to-[#021734]/95" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-[1100px] flex-col items-center px-6 text-center md:px-10">
-          <p className="text-[13px] font-medium tracking-[0.06em] text-[#DFC9A4]">
+          <p className="text-[13px] font-medium tracking-[0.06em] text-[#D4BA92]">
             In-House Workshop Standard · Noida &amp; Mumbai
           </p>
-          <h2 className="mt-4 text-balance font-display text-[clamp(1.85rem,3.4vw,3rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[#FAF6EE]">
+          <h2 className="mt-4 text-balance font-display text-[clamp(1.85rem,3.4vw,3rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[#F3ECE0]">
             42,000 sq ft in-house production with an on-time handover guarantee.
           </h2>
-          <p className="mt-5 max-w-2xl text-[15.5px] leading-[1.7] text-[#E6DBC8]">
+          <p className="mt-5 max-w-2xl text-[15.5px] leading-[1.7] text-[#DDD0BA]">
             Locked build schedules with daily photographic progress updates — if we ever miss a
             committed handover window, the onsite crew cost is on us.
           </p>
           <a
             href="#contact"
-            className="mt-9 inline-flex items-center gap-2.5 rounded-full bg-[#F5EFE4] px-7 py-3.5 text-[14px] font-medium text-[#042A5A] transition-colors duration-200 hover:bg-[#0268DA] hover:text-[#FAF6EE] whitespace-nowrap"
+            className="mt-9 inline-flex items-center gap-2.5 rounded-full bg-[#E8DCC8] px-7 py-3.5 text-[14px] font-medium text-[#042A5A] transition-colors duration-200 hover:bg-[#0268DA] hover:text-[#F3ECE0] whitespace-nowrap"
           >
             <span>Request Project Proposal</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -247,14 +247,14 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
           onClick={() => onSelectProjectModalId(null)}
         >
           <div
-            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border border-[#F5EFE4]/20 bg-[#042A5A] text-[#FAF6EE] shadow-2xl"
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border border-[#E8DCC8]/20 bg-[#042A5A] text-[#F3ECE0] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => onSelectProjectModalId(null)}
               aria-label="Close project details"
-              className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#F5EFE4]/35 bg-[#021734]/90 text-[#FAF6EE] backdrop-blur-xs transition-colors hover:border-[#F5EFE4] hover:bg-[#F5EFE4] hover:text-[#042A5A] cursor-pointer"
+              className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#E8DCC8]/35 bg-[#021734]/90 text-[#F3ECE0] backdrop-blur-xs transition-colors hover:border-[#E8DCC8] hover:bg-[#E8DCC8] hover:text-[#042A5A] cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -270,13 +270,13 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
             </div>
 
             <div className="p-6 sm:p-9">
-              <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#E6DBC8]">
-                <span className="font-medium text-[#DFC9A4]">{activeModalProject.category}</span>
-                <span aria-hidden="true" className="text-[#F5EFE4]/35">
+              <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#DDD0BA]">
+                <span className="font-medium text-[#D4BA92]">{activeModalProject.category}</span>
+                <span aria-hidden="true" className="text-[#E8DCC8]/35">
                   ·
                 </span>
                 <span>{activeModalProject.industry}</span>
-                <span aria-hidden="true" className="text-[#F5EFE4]/35">
+                <span aria-hidden="true" className="text-[#E8DCC8]/35">
                   ·
                 </span>
                 <span className="tabular-nums">{activeModalProject.year}</span>
@@ -284,30 +284,30 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
 
               <h3
                 id="project-modal-title"
-                className="mt-2 font-display text-2xl sm:text-[26px] font-medium text-[#FAF6EE]"
+                className="mt-2 font-display text-2xl sm:text-[26px] font-medium text-[#F3ECE0]"
               >
                 {activeModalProject.title}
               </h3>
 
-              <p className="mt-2 inline-flex items-center gap-1.5 text-[14px] text-[#E6DBC8]">
-                <MapPin className="h-4 w-4 text-[#DFC9A4]" aria-hidden="true" />
+              <p className="mt-2 inline-flex items-center gap-1.5 text-[14px] text-[#DDD0BA]">
+                <MapPin className="h-4 w-4 text-[#D4BA92]" aria-hidden="true" />
                 {activeModalProject.city}, {activeModalProject.country}
               </p>
 
-              <p className="mt-5 text-[15px] leading-[1.75] text-[#E6DBC8]">
+              <p className="mt-5 text-[15px] leading-[1.75] text-[#DDD0BA]">
                 {activeModalProject.summary}
               </p>
 
-              <div className="mt-6 grid grid-cols-2 gap-6 border-y border-[#F5EFE4]/18 py-5 text-sm">
+              <div className="mt-6 grid grid-cols-2 gap-6 border-y border-[#E8DCC8]/18 py-5 text-sm">
                 <div>
-                  <p className="text-[12px] text-[#DFC9A4]">Client</p>
-                  <p className="mt-1 font-display font-medium text-[#FAF6EE]">
+                  <p className="text-[12px] text-[#D4BA92]">Client</p>
+                  <p className="mt-1 font-display font-medium text-[#F3ECE0]">
                     {activeModalProject.client}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[12px] text-[#DFC9A4]">Scope</p>
-                  <p className="mt-1 font-display font-medium text-[#FAF6EE]">
+                  <p className="text-[12px] text-[#D4BA92]">Scope</p>
+                  <p className="mt-1 font-display font-medium text-[#F3ECE0]">
                     {activeModalProject.scope}
                   </p>
                 </div>
@@ -321,7 +321,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                     onSelectProjectModalId(null);
                     onEnquireSimilar(proj);
                   }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#F5EFE4] px-6 py-3 text-[13.5px] font-medium text-[#042A5A] transition-colors hover:bg-[#0268DA] hover:text-[#FAF6EE] cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#E8DCC8] px-6 py-3 text-[13.5px] font-medium text-[#042A5A] transition-colors hover:bg-[#0268DA] hover:text-[#F3ECE0] cursor-pointer"
                 >
                   <span>Enquire About a Similar Build</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -330,7 +330,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectProjectModalId(null)}
-                  className="px-4 py-2 text-[13.5px] font-medium text-[#E6DBC8] transition-colors hover:text-[#FAF6EE] cursor-pointer"
+                  className="px-4 py-2 text-[13.5px] font-medium text-[#DDD0BA] transition-colors hover:text-[#F3ECE0] cursor-pointer"
                 >
                   Close
                 </button>

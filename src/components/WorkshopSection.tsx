@@ -72,7 +72,7 @@ export const WorkshopSection: React.FC = () => {
   const isEditorialBento = activeCategory === 'All' && !showAllInDefault;
 
   return (
-    <section id="workshop" className="scroll-mt-20 bg-[#F5EFE4] py-24 lg:py-32">
+    <section id="workshop" className="scroll-mt-20 bg-[#E8DCC8] py-24 lg:py-32">
       <div className="mx-auto w-full max-w-[1380px] px-6 md:px-10">
         {/* Top Editorial Header Split */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -193,22 +193,22 @@ export const WorkshopSection: React.FC = () => {
 
                   <span
                     aria-hidden="true"
-                    className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#F5EFE4]/40 bg-[#021734]/80 text-[#FAF6EE] opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100"
+                    className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#E8DCC8]/40 bg-[#021734]/80 text-[#F3ECE0] opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100"
                   >
                     <Expand className="h-4 w-4" />
                   </span>
 
                   <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                    <p className="text-[12px] font-medium text-[#DFC9A4]">{photo.category}</p>
+                    <p className="text-[12px] font-medium text-[#D4BA92]">{photo.category}</p>
                     <h3
-                      className={`mt-1 font-display font-medium leading-snug text-[#FAF6EE] ${
+                      className={`mt-1 font-display font-medium leading-snug text-[#F3ECE0] ${
                         isLead ? 'text-xl sm:text-2xl' : 'text-[16px]'
                       }`}
                     >
                       {photo.title}
                     </h3>
                     {isLead && (
-                      <p className="mt-2 hidden max-w-2xl text-[13.5px] leading-relaxed text-[#E6DBC8] sm:block">
+                      <p className="mt-2 hidden max-w-2xl text-[13.5px] leading-relaxed text-[#DDD0BA] sm:block">
                         {photo.caption}
                       </p>
                     )}
@@ -236,14 +236,14 @@ export const WorkshopSection: React.FC = () => {
 
                 <span
                   aria-hidden="true"
-                  className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-[#F5EFE4]/40 bg-[#021734]/80 text-[#FAF6EE] opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100"
+                  className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-[#E8DCC8]/40 bg-[#021734]/80 text-[#F3ECE0] opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100"
                 >
                   <Expand className="h-3.5 w-3.5" />
                 </span>
 
                 <div className="absolute inset-x-0 bottom-0 p-4">
-                  <p className="text-[11.5px] font-medium text-[#DFC9A4]">{photo.category}</p>
-                  <h3 className="mt-0.5 font-display text-[14.5px] font-medium leading-snug text-[#FAF6EE]">
+                  <p className="text-[11.5px] font-medium text-[#D4BA92]">{photo.category}</p>
+                  <h3 className="mt-0.5 font-display text-[14.5px] font-medium leading-snug text-[#F3ECE0]">
                     {photo.title}
                   </h3>
                 </div>
@@ -258,7 +258,7 @@ export const WorkshopSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowAllInDefault((prev) => !prev)}
-              className="inline-flex items-center justify-center rounded-full border border-[#042A5A]/30 bg-transparent px-7 py-3 text-[13.5px] font-medium text-[#042A5A] transition-colors duration-200 hover:border-[#042A5A] hover:bg-[#042A5A] hover:text-[#FAF6EE] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0268DA]"
+              className="inline-flex items-center justify-center rounded-full border border-[#042A5A]/30 bg-transparent px-7 py-3 text-[13.5px] font-medium text-[#042A5A] transition-colors duration-200 hover:border-[#042A5A] hover:bg-[#042A5A] hover:text-[#F3ECE0] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0268DA]"
             >
               {showAllInDefault
                 ? 'Show Featured Workshop Views'
@@ -278,14 +278,14 @@ export const WorkshopSection: React.FC = () => {
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden border border-[#F5EFE4]/20 bg-[#042A5A] text-[#FAF6EE] shadow-2xl"
+            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden border border-[#E8DCC8]/20 bg-[#042A5A] text-[#F3ECE0] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Bar */}
-            <div className="flex items-center justify-between border-b border-[#F5EFE4]/18 px-5 py-3.5">
-              <div className="flex items-center gap-3 text-[13px] text-[#E6DBC8]">
-                <span className="font-medium text-[#DFC9A4]">{activePhoto.category}</span>
-                <span aria-hidden="true" className="text-[#F5EFE4]/35">
+            <div className="flex items-center justify-between border-b border-[#E8DCC8]/18 px-5 py-3.5">
+              <div className="flex items-center gap-3 text-[13px] text-[#DDD0BA]">
+                <span className="font-medium text-[#D4BA92]">{activePhoto.category}</span>
+                <span aria-hidden="true" className="text-[#E8DCC8]/35">
                   ·
                 </span>
                 <span className="tabular-nums">
@@ -298,7 +298,7 @@ export const WorkshopSection: React.FC = () => {
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 aria-label="Close workshop photo viewer"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F5EFE4]/35 text-[#FAF6EE] transition-colors hover:border-[#F5EFE4] hover:bg-[#F5EFE4] hover:text-[#042A5A] cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E8DCC8]/35 text-[#F3ECE0] transition-colors hover:border-[#E8DCC8] hover:bg-[#E8DCC8] hover:text-[#042A5A] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -319,7 +319,7 @@ export const WorkshopSection: React.FC = () => {
                     type="button"
                     onClick={() => stepLightbox(-1)}
                     aria-label="Previous workshop photo"
-                    className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#F5EFE4]/35 bg-[#042A5A]/85 text-[#FAF6EE] backdrop-blur-xs transition-colors hover:border-[#F5EFE4] hover:bg-[#F5EFE4] hover:text-[#042A5A] cursor-pointer"
+                    className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#E8DCC8]/35 bg-[#042A5A]/85 text-[#F3ECE0] backdrop-blur-xs transition-colors hover:border-[#E8DCC8] hover:bg-[#E8DCC8] hover:text-[#042A5A] cursor-pointer"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -327,7 +327,7 @@ export const WorkshopSection: React.FC = () => {
                     type="button"
                     onClick={() => stepLightbox(1)}
                     aria-label="Next workshop photo"
-                    className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#F5EFE4]/35 bg-[#042A5A]/85 text-[#FAF6EE] backdrop-blur-xs transition-colors hover:border-[#F5EFE4] hover:bg-[#F5EFE4] hover:text-[#042A5A] cursor-pointer"
+                    className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#E8DCC8]/35 bg-[#042A5A]/85 text-[#F3ECE0] backdrop-blur-xs transition-colors hover:border-[#E8DCC8] hover:bg-[#E8DCC8] hover:text-[#042A5A] cursor-pointer"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -336,14 +336,14 @@ export const WorkshopSection: React.FC = () => {
             </div>
 
             {/* Caption Footer */}
-            <div className="border-t border-[#F5EFE4]/18 px-6 py-5">
+            <div className="border-t border-[#E8DCC8]/18 px-6 py-5">
               <h3
                 id="workshop-lightbox-title"
-                className="font-display text-lg sm:text-xl font-medium text-[#FAF6EE]"
+                className="font-display text-lg sm:text-xl font-medium text-[#F3ECE0]"
               >
                 {activePhoto.title}
               </h3>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-[#E6DBC8]">
+              <p className="mt-1.5 text-[14px] leading-relaxed text-[#DDD0BA]">
                 {activePhoto.caption}
               </p>
             </div>

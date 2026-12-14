@@ -21,7 +21,7 @@ export const GallerySection: React.FC = () => {
   return (
     <section
       id="gallery"
-      className="scroll-mt-20 border-t border-[#F5EFE4]/15 bg-[#021734] py-24 text-[#FAF6EE] lg:py-32"
+      className="scroll-mt-20 border-t border-[#E8DCC8]/15 bg-[#021734] py-24 text-[#F3ECE0] lg:py-32"
     >
       <div className="mx-auto w-full max-w-[1380px] px-6 md:px-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -36,7 +36,7 @@ export const GallerySection: React.FC = () => {
             href={BRAND.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 self-start rounded-full border border-[#F5EFE4]/35 px-5 py-2.5 text-[13.5px] font-medium text-[#FAF6EE] transition-colors duration-200 hover:border-[#F5EFE4] hover:bg-[#F5EFE4] hover:text-[#042A5A] sm:self-auto whitespace-nowrap shrink-0"
+            className="group inline-flex items-center gap-1.5 self-start rounded-full border border-[#E8DCC8]/35 px-5 py-2.5 text-[13.5px] font-medium text-[#F3ECE0] transition-colors duration-200 hover:border-[#E8DCC8] hover:bg-[#E8DCC8] hover:text-[#042A5A] sm:self-auto whitespace-nowrap shrink-0"
           >
             <span>Follow {BRAND.instagramHandle}</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -50,7 +50,7 @@ export const GallerySection: React.FC = () => {
               key={item.id}
               type="button"
               onClick={() => setActiveReel(item)}
-              className="group flex w-full flex-col text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DFC9A4] md:w-[calc(50%-16px)] lg:w-[calc(33.333333%-22px)]"
+              className="group flex w-full flex-col text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4BA92] md:w-[calc(50%-16px)] lg:w-[calc(33.333333%-22px)]"
             >
               <div className="relative aspect-video w-full overflow-hidden bg-[#042A5A]">
                 {item.video ? (
@@ -72,22 +72,22 @@ export const GallerySection: React.FC = () => {
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#021734]/80 via-[#021734]/15 to-transparent" />
                 <span className="absolute inset-0 flex items-center justify-center">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#F5EFE4]/45 bg-[#031C3E]/70 text-[#FAF6EE] backdrop-blur-xs transition-all duration-200 group-hover:scale-105 group-hover:border-[#F5EFE4] group-hover:bg-[#F5EFE4] group-hover:text-[#042A5A]">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#E8DCC8]/45 bg-[#031C3E]/70 text-[#F3ECE0] backdrop-blur-xs transition-all duration-200 group-hover:scale-105 group-hover:border-[#E8DCC8] group-hover:bg-[#E8DCC8] group-hover:text-[#042A5A]">
                     <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
                   </span>
                 </span>
               </div>
 
-              <div className="flex flex-1 flex-col justify-between border-b border-[#F5EFE4]/18 py-5 transition-colors duration-200 group-hover:border-[#DFC9A4]">
+              <div className="flex flex-1 flex-col justify-between border-b border-[#E8DCC8]/18 py-5 transition-colors duration-200 group-hover:border-[#D4BA92]">
                 <div>
-                  <p className="text-[12.5px] text-[#DFC9A4]">
+                  <p className="text-[12.5px] text-[#D4BA92]">
                     {item.event} · {item.location}
                   </p>
-                  <h3 className="mt-1.5 font-display text-[17.5px] font-medium leading-snug text-[#FAF6EE]">
+                  <h3 className="mt-1.5 font-display text-[17.5px] font-medium leading-snug text-[#F3ECE0]">
                     {item.title}
                   </h3>
                 </div>
-                <p className="mt-3 text-[13px] text-[#E6DBC8]/80">{item.specs}</p>
+                <p className="mt-3 text-[13px] text-[#DDD0BA]/80">{item.specs}</p>
               </div>
             </button>
           ))}
@@ -104,14 +104,14 @@ export const GallerySection: React.FC = () => {
           onClick={() => setActiveReel(null)}
         >
           <div
-            className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto border border-[#F5EFE4]/20 bg-[#031C3E] text-[#FAF6EE] shadow-2xl"
+            className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto border border-[#E8DCC8]/20 bg-[#031C3E] text-[#F3ECE0] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setActiveReel(null)}
               aria-label="Close walkthrough modal"
-              className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#F5EFE4]/35 bg-[#031C3E]/85 text-[#FAF6EE] backdrop-blur-xs transition-colors hover:border-[#F5EFE4] hover:bg-[#F5EFE4] hover:text-[#042A5A] cursor-pointer"
+              className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#E8DCC8]/35 bg-[#031C3E]/85 text-[#F3ECE0] backdrop-blur-xs transition-colors hover:border-[#E8DCC8] hover:bg-[#E8DCC8] hover:text-[#042A5A] cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -151,26 +151,26 @@ export const GallerySection: React.FC = () => {
             </div>
 
             <div className="p-6 sm:p-8">
-              <p className="text-[13px] font-medium text-[#DFC9A4]">
+              <p className="text-[13px] font-medium text-[#D4BA92]">
                 {activeReel.event} · {activeReel.location}
               </p>
               <h3
                 id="walkthrough-modal-title"
-                className="mt-2 font-display text-2xl font-medium text-[#FAF6EE]"
+                className="mt-2 font-display text-2xl font-medium text-[#F3ECE0]"
               >
                 {activeReel.title}
               </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#E6DBC8]">
+              <p className="mt-3 text-[15px] leading-relaxed text-[#DDD0BA]">
                 {activeReel.description}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#F5EFE4]/15 pt-5 text-[13px] text-[#E6DBC8]/85">
-                <span className="font-medium text-[#FAF6EE]">Scope:</span>
+              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#E8DCC8]/15 pt-5 text-[13px] text-[#DDD0BA]/85">
+                <span className="font-medium text-[#F3ECE0]">Scope:</span>
                 {activeReel.deliverables.map((d, idx) => (
                   <React.Fragment key={d}>
                     <span>{d}</span>
                     {idx < activeReel.deliverables.length - 1 && (
-                      <span aria-hidden="true" className="text-[#F5EFE4]/30">
+                      <span aria-hidden="true" className="text-[#E8DCC8]/30">
                         ·
                       </span>
                     )}

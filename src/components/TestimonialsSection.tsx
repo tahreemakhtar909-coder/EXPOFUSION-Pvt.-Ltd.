@@ -4,7 +4,7 @@ import { SectionHeading } from './SectionHeading';
 
 export const TestimonialsSection: React.FC = () => {
   return (
-    <section id="testimonials" className="scroll-mt-20 bg-[#F5EFE4] py-24 lg:py-32">
+    <section id="testimonials" className="scroll-mt-20 bg-[#E8DCC8] py-24 lg:py-32">
       <div className="mx-auto w-full max-w-[1380px] px-6 md:px-10">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">

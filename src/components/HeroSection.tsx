@@ -54,22 +54,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onDiscussClick }) => {
       <div className="relative z-10 mx-auto w-full max-w-[1380px] px-6 pt-32 pb-12 sm:pb-16 md:px-10">
         <div className="max-w-4xl">
           <h1>
-            <span className="block text-[13px] font-medium tracking-[0.04em] text-[#DFC9A4]">
+            <span className="block text-[13px] font-medium tracking-[0.04em] text-[#D4BA92]">
               EXPOFUSION · Exhibition Design · Corporate Events · Spatial Fabrication
             </span>
-            <span className="mt-5 block text-balance font-display text-[clamp(2.4rem,5.2vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.035em] text-[#FAF6EE]">
+            <span className="mt-5 block text-balance font-display text-[clamp(2.4rem,5.2vw,4.75rem)] font-medium leading-[1.05] tracking-[-0.035em] text-[#F3ECE0]">
               {BRAND.tagline}
             </span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-[15.5px] sm:text-[17px] leading-[1.65] text-[#E6DBC8]">
+          <p className="mt-6 max-w-2xl text-[15.5px] sm:text-[17px] leading-[1.65] text-[#DDD0BA]">
             {BRAND.subTagline}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href="#portfolio"
-              className="inline-flex items-center gap-2.5 rounded-full border border-transparent bg-[#F5EFE4] px-7 py-3.5 text-[14px] font-medium text-[#042A5A] transition-colors duration-200 hover:bg-[#0268DA] hover:text-[#FAF6EE] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2.5 rounded-full border border-transparent bg-[#E8DCC8] px-7 py-3.5 text-[14px] font-medium text-[#042A5A] transition-colors duration-200 hover:bg-[#0268DA] hover:text-[#F3ECE0] whitespace-nowrap shrink-0"
             >
               <span>Explore Our Work</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -78,7 +78,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onDiscussClick }) => {
             <button
               type="button"
               onClick={onDiscussClick}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#F5EFE4]/45 bg-[#042A5A]/55 px-7 py-3.5 text-[14px] font-medium text-[#FAF6EE] backdrop-blur-xs transition-colors duration-200 hover:border-[#F5EFE4] hover:bg-[#042A5A]/85 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#E8DCC8]/45 bg-[#042A5A]/55 px-7 py-3.5 text-[14px] font-medium text-[#F3ECE0] backdrop-blur-xs transition-colors duration-200 hover:border-[#E8DCC8] hover:bg-[#042A5A]/85 whitespace-nowrap shrink-0 cursor-pointer"
             >
               Discuss Your Project
             </button>
@@ -86,15 +86,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onDiscussClick }) => {
         </div>
 
         {/* Clean Architectural Bottom Metadata & Slide Bar */}
-        <div className="mt-16 flex flex-col gap-4 border-t border-[#F5EFE4]/18 pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-4 text-[13px] text-[#E6DBC8]">
-            <span className="font-display font-medium text-[#FAF6EE] tabular-nums">
+        <div className="mt-16 flex flex-col gap-4 border-t border-[#E8DCC8]/18 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4 text-[13px] text-[#DDD0BA]">
+            <span className="font-display font-medium text-[#F3ECE0] tabular-nums">
               {String(activeIndex + 1).padStart(2, '0')}
-              <span className="text-[#DFC9A4]/80">
+              <span className="text-[#D4BA92]/80">
                 /{String(HERO_SLIDES.length).padStart(2, '0')}
               </span>
             </span>
-            <span aria-hidden="true" className="h-3.5 w-px bg-[#F5EFE4]/25" />
+            <span aria-hidden="true" className="h-3.5 w-px bg-[#E8DCC8]/25" />
             <span>{HERO_SLIDES[activeIndex].caption}</span>
           </div>
 
@@ -108,8 +108,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onDiscussClick }) => {
                 aria-current={idx === activeIndex}
                 className={`h-[2px] transition-all duration-300 cursor-pointer ${
                   idx === activeIndex
-                    ? 'w-12 bg-[#DFC9A4]'
-                    : 'w-6 bg-[#F5EFE4]/30 hover:bg-[#F5EFE4]/60'
+                    ? 'w-12 bg-[#D4BA92]'
+                    : 'w-6 bg-[#E8DCC8]/30 hover:bg-[#E8DCC8]/60'
                 }`}
               />
             ))}

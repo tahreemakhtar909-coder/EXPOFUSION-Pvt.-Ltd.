@@ -25,8 +25,8 @@ export const MediaImage: React.FC<MediaImageProps> = ({
         aria-label={alt}
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#021734] via-[#042A5A] to-[#031C3E] p-6 text-center ${className}`}
       >
-        <Layers className="mb-3 h-7 w-7 text-[#DFC9A4]" aria-hidden="true" />
-        <span className="font-display text-sm font-medium text-[#FAF6EE]/90">
+        <Layers className="mb-3 h-7 w-7 text-[#D4BA92]" aria-hidden="true" />
+        <span className="font-display text-sm font-medium text-[#F3ECE0]/90">
           {fallbackTitle || alt}
         </span>
       </div>

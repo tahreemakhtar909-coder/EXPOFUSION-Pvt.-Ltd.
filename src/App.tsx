@@ -52,8 +52,8 @@ export default function App() {
       ? 'https://www.expofusion.in/whatsapp'
       : 'https://www.expofusion.in/';
     document.title = showWhatsAppPage
-      ? 'WhatsApp Project Desk | EXPOFUSION'
-      : 'EXPOFUSION';
+      ? 'WhatsApp Project Desk | Expofusion Events and Exhibitions'
+      : 'Expofusion Events and Exhibitions';
 
     const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (canonicalLink) {
@@ -127,7 +127,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5EFE4] text-[#042A5A]">
+    <div className="min-h-screen bg-[#E8DCC8] text-[#042A5A]">
       <Navbar onEnquireClick={scrollToContact} />
 
       <main>
@@ -173,9 +173,9 @@ export default function App() {
           type="button"
           onClick={scrollToContact}
           aria-label="Open project enquiry form"
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F5EFE4]/45 bg-[#042A5A] px-5 py-3 text-[13px] font-medium text-[#FAF6EE] shadow-lg transition-colors duration-200 hover:border-[#F5EFE4] hover:bg-[#0268DA] whitespace-nowrap cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E8DCC8]/45 bg-[#042A5A] px-5 py-3 text-[13px] font-medium text-[#F3ECE0] shadow-lg transition-colors duration-200 hover:border-[#E8DCC8] hover:bg-[#0268DA] whitespace-nowrap cursor-pointer"
         >
-          <MessageSquare className="h-4 w-4 shrink-0 text-[#DFC9A4]" aria-hidden="true" />
+          <MessageSquare className="h-4 w-4 shrink-0 text-[#D4BA92]" aria-hidden="true" />
           <span className="hidden sm:inline">Enquire Now</span>
         </button>
       </div>

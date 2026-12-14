@@ -162,10 +162,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   const inputBase =
-    'mt-1.5 w-full border border-[#F5EFE4]/25 bg-[#031C3E] px-4 py-3 text-[14.5px] text-[#FAF6EE] placeholder:text-[#E6DBC8]/50 transition-colors focus:border-[#DFC9A4] focus:bg-[#021734] focus:outline-none';
+    'mt-1.5 w-full border border-[#E8DCC8]/25 bg-[#031C3E] px-4 py-3 text-[14.5px] text-[#F3ECE0] placeholder:text-[#DDD0BA]/50 transition-colors focus:border-[#D4BA92] focus:bg-[#021734] focus:outline-none';
 
   return (
-    <section id="contact" className="scroll-mt-20 bg-[#F5EFE4] py-24 lg:py-32">
+    <section id="contact" className="scroll-mt-20 bg-[#E8DCC8] py-24 lg:py-32">
       <div className="mx-auto w-full max-w-[1380px] px-6 md:px-10">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Direct Contact Information & Studios */}
@@ -189,7 +189,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 href={`mailto:${BRAND.email}`}
                 className="group flex items-center gap-4 text-[#042A5A] transition-colors hover:text-[#0268DA]"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#042A5A]/20 bg-[#042A5A] text-[#FAF6EE] transition-colors group-hover:border-[#0268DA] group-hover:bg-[#0268DA]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#042A5A]/20 bg-[#042A5A] text-[#F3ECE0] transition-colors group-hover:border-[#0268DA] group-hover:bg-[#0268DA]">
                   <Mail className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span>
@@ -199,7 +199,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               </a>
 
               <div className="group flex items-start gap-4 text-[#042A5A]">
-                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#042A5A]/20 bg-[#042A5A] text-[#FAF6EE] transition-colors group-hover:border-[#0268DA] group-hover:bg-[#0268DA]">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#042A5A]/20 bg-[#042A5A] text-[#F3ECE0] transition-colors group-hover:border-[#0268DA] group-hover:bg-[#0268DA]">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
@@ -224,7 +224,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 rel="noopener noreferrer"
                 className="group flex items-center gap-4 text-[#042A5A] transition-colors hover:text-[#0268DA]"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#042A5A]/20 bg-[#042A5A] text-[#FAF6EE] transition-colors group-hover:border-[#0268DA] group-hover:bg-[#0268DA]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#042A5A]/20 bg-[#042A5A] text-[#F3ECE0] transition-colors group-hover:border-[#0268DA] group-hover:bg-[#0268DA]">
                   <Instagram className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span>
@@ -261,29 +261,29 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               {submittedRef ? (
                 <div className="py-10 text-center">
                   <CheckCircle2
-                    className="mx-auto h-12 w-12 text-[#DFC9A4]"
+                    className="mx-auto h-12 w-12 text-[#D4BA92]"
                     aria-hidden="true"
                   />
-                  <h3 className="mt-4 font-display text-2xl font-medium text-[#FAF6EE]">
+                  <h3 className="mt-4 font-display text-2xl font-medium text-[#F3ECE0]">
                     Enquiry Sent Successfully
                   </h3>
-                  <p className="mt-2 text-[15px] text-[#E6DBC8]">
+                  <p className="mt-2 text-[15px] text-[#DDD0BA]">
                     Thank you for contacting EXPOFUSION. Your project brief has been sent to our
                     project desk with reference{' '}
-                    <span className="font-display font-semibold text-[#FAF6EE]">{submittedRef}</span>.
+                    <span className="font-display font-semibold text-[#F3ECE0]">{submittedRef}</span>.
                     Our team will respond within four business hours.
                   </p>
                   <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                     <button
                       type="button"
                       onClick={() => setSubmittedRef(null)}
-                      className="rounded-full bg-[#F5EFE4] px-6 py-3 text-[13.5px] font-medium text-[#042A5A] transition-colors hover:bg-[#0268DA] hover:text-[#FAF6EE] cursor-pointer"
+                      className="rounded-full bg-[#E8DCC8] px-6 py-3 text-[13.5px] font-medium text-[#042A5A] transition-colors hover:bg-[#0268DA] hover:text-[#F3ECE0] cursor-pointer"
                     >
                       Submit Another Enquiry
                     </button>
                     <a
                       href={`mailto:${BRAND.email}?subject=Project%20Brief%20(${submittedRef})`}
-                      className="rounded-full border border-[#F5EFE4]/40 px-6 py-3 text-[13.5px] font-medium text-[#FAF6EE] transition-colors hover:border-[#F5EFE4] hover:bg-[#031C3E]"
+                      className="rounded-full border border-[#E8DCC8]/40 px-6 py-3 text-[13.5px] font-medium text-[#F3ECE0] transition-colors hover:border-[#E8DCC8] hover:bg-[#031C3E]"
                     >
                       Email {BRAND.email}
                     </a>
@@ -301,15 +301,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     aria-hidden="true"
                     hidden
                   />
-                  <div className="mb-7 border-b border-[#F5EFE4]/18 pb-5">
-                    <h3 className="font-display text-[21px] font-medium text-[#FAF6EE]">
+                  <div className="mb-7 border-b border-[#E8DCC8]/18 pb-5">
+                    <h3 className="font-display text-[21px] font-medium text-[#F3ECE0]">
                       Project Enquiry Form
                     </h3>
-                    <p className="mt-1 text-[13.5px] text-[#E6DBC8]">
+                    <p className="mt-1 text-[13.5px] text-[#DDD0BA]">
                       Fields marked with * are required. Direct email:{' '}
                       <a
                         href={`mailto:${BRAND.email}`}
-                        className="font-medium text-[#FAF6EE] underline decoration-[#DFC9A4]/55 underline-offset-4 hover:text-[#DFC9A4]"
+                        className="font-medium text-[#F3ECE0] underline decoration-[#D4BA92]/55 underline-offset-4 hover:text-[#D4BA92]"
                       >
                         {BRAND.email}
                       </a>
@@ -320,7 +320,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <div>
                       <label
                         htmlFor="ef-fullName"
-                        className="block text-[13px] font-medium text-[#FAF6EE]"
+                        className="block text-[13px] font-medium text-[#F3ECE0]"
                       >
                         Full Name *
                       </label>
@@ -343,7 +343,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <div>
                       <label
                         htmlFor="ef-companyName"
-                        className="block text-[13px] font-medium text-[#FAF6EE]"
+                        className="block text-[13px] font-medium text-[#F3ECE0]"
                       >
                         Company Name *
                       </label>
@@ -366,7 +366,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <div>
                       <label
                         htmlFor="ef-email"
-                        className="block text-[13px] font-medium text-[#FAF6EE]"
+                        className="block text-[13px] font-medium text-[#F3ECE0]"
                       >
                         Email Address *
                       </label>
@@ -389,7 +389,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <div>
                       <label
                         htmlFor="ef-phone"
-                        className="block text-[13px] font-medium text-[#FAF6EE]"
+                        className="block text-[13px] font-medium text-[#F3ECE0]"
                       >
                         Phone Number *
                       </label>
@@ -412,7 +412,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <div>
                       <label
                         htmlFor="ef-service"
-                        className="block text-[13px] font-medium text-[#FAF6EE]"
+                        className="block text-[13px] font-medium text-[#F3ECE0]"
                       >
                         Service Required *
                       </label>
@@ -423,7 +423,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         className={inputBase}
                       >
                         {SERVICE_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt} className="bg-[#031C3E] text-[#FAF6EE]">
+                          <option key={opt} value={opt} className="bg-[#031C3E] text-[#F3ECE0]">
                             {opt}
                           </option>
                         ))}
@@ -438,7 +438,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <div>
                       <label
                         htmlFor="ef-location"
-                        className="block text-[13px] font-medium text-[#FAF6EE]"
+                        className="block text-[13px] font-medium text-[#F3ECE0]"
                       >
                         Project Location *
                       </label>
@@ -461,7 +461,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <div>
                       <label
                         htmlFor="ef-event"
-                        className="block text-[13px] font-medium text-[#FAF6EE]"
+                        className="block text-[13px] font-medium text-[#F3ECE0]"
                       >
                         Event / Exhibition Name
                       </label>
@@ -478,7 +478,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <div>
                       <label
                         htmlFor="ef-size"
-                        className="block text-[13px] font-medium text-[#FAF6EE]"
+                        className="block text-[13px] font-medium text-[#F3ECE0]"
                       >
                         Approximate Booth Size
                       </label>
@@ -496,7 +496,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <div className="mt-5">
                     <label
                       htmlFor="ef-details"
-                      className="block text-[13px] font-medium text-[#FAF6EE]"
+                      className="block text-[13px] font-medium text-[#F3ECE0]"
                     >
                       Project Details *
                     </label>
@@ -528,7 +528,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F5EFE4] px-8 py-4 text-[14px] font-medium text-[#042A5A] transition-colors duration-200 hover:bg-[#0268DA] hover:text-[#FAF6EE] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                    className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#E8DCC8] px-8 py-4 text-[14px] font-medium text-[#042A5A] transition-colors duration-200 hover:bg-[#0268DA] hover:text-[#F3ECE0] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                   >
                     {submitting ? (
                       <>

@@ -33,14 +33,14 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     <div className={align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl text-left'}>
       <p
         className={`text-[12.5px] font-medium tracking-[0.06em] ${
-          isCream ? 'text-[#0268DA]' : 'text-[#DFC9A4]'
+          isCream ? 'text-[#0268DA]' : 'text-[#D4BA92]'
         }`}
       >
         {eyebrow}
       </p>
       <h2
         className={`mt-3 font-display text-[clamp(1.85rem,3.1vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.03em] text-balance ${
-          isCream ? 'text-[#042A5A]' : 'text-[#FAF6EE]'
+          isCream ? 'text-[#042A5A]' : 'text-[#F3ECE0]'
         }`}
       >
         {title}

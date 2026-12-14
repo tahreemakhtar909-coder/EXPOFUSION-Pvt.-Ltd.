@@ -12,7 +12,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   return (
     <section
       id="services"
-      className="scroll-mt-20 bg-[#F5EFE4] py-24 text-[#042A5A] lg:py-32"
+      className="scroll-mt-20 bg-[#E8DCC8] py-24 text-[#042A5A] lg:py-32"
     >
       <div className="mx-auto w-full max-w-[1380px] px-6 md:px-10">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -48,7 +48,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   <span>{service.shortTitle}</span>
                 </div>
 
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EDE4D3]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#DDD0B8]">
                   <MediaImage
                     src={service.image}
                     alt={service.imageAlt}

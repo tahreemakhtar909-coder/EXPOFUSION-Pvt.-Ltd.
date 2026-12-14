@@ -16,7 +16,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 }) => {
   if (variant === 'full') {
     return (
-      <div className="inline-flex items-center rounded-sm bg-[#F5EFE4] px-4 py-3 shadow-sm">
+      <div className="inline-flex items-center rounded-sm bg-[#E8DCC8] px-4 py-3 shadow-sm">
         <img
           src={LOGO_FULL_TRANSPARENT_SRC}
           alt="EXPOFUSION — Exhibition | Events | Branding | Conferences"
@@ -28,11 +28,11 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   const wordmarkEffectClass = neonWordmark
     ? onCream
-      ? '[text-shadow:0_0_8px_rgba(250,246,238,0.95),0_0_16px_rgba(223,201,164,0.55)]'
-      : '[paint-order:stroke_fill] [-webkit-text-stroke:0.75px_rgba(250,246,238,0.9)] [text-shadow:0_0_2px_#FAF6EE,0_0_6px_#FAF6EE,0_0_14px_#F5EFE4,0_0_24px_rgba(245,239,228,0.85),0_0_38px_rgba(223,201,164,0.65)]'
+      ? '[text-shadow:0_0_8px_rgba(243,236,224,0.95),0_0_16px_rgba(212,186,146,0.55)]'
+      : '[paint-order:stroke_fill] [-webkit-text-stroke:0.75px_rgba(243,236,224,0.9)] [text-shadow:0_0_2px_#F3ECE0,0_0_6px_#F3ECE0,0_0_14px_#E8DCC8,0_0_24px_rgba(232,220,200,0.85),0_0_38px_rgba(212,186,146,0.65)]'
     : onCream
       ? ''
-      : 'drop-shadow-[0_0_1.5px_rgba(250,246,238,0.95)] drop-shadow-[0_0_10px_rgba(245,239,228,0.5)]';
+      : 'drop-shadow-[0_0_1.5px_rgba(243,236,224,0.95)] drop-shadow-[0_0_10px_rgba(232,220,200,0.5)]';
 
   return (
     <div className="flex items-center gap-3.5 bg-transparent">
@@ -42,7 +42,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         className={`pointer-events-none h-[46px] w-auto shrink-0 select-none transition-all duration-300 sm:h-[52px] ${
           onCream
             ? ''
-            : 'drop-shadow-[0_0_1.5px_rgba(250,246,238,0.95)] drop-shadow-[0_0_8px_rgba(245,239,228,0.45)]'
+            : 'drop-shadow-[0_0_1.5px_rgba(243,236,224,0.95)] drop-shadow-[0_0_8px_rgba(232,220,200,0.45)]'
         }`}
       />
       <span

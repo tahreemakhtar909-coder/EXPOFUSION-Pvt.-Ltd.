@@ -16,7 +16,7 @@ export const FaqSection: React.FC = () => {
           theme="dark"
         />
 
-        <div className="mt-12 divide-y divide-[#F5EFE4]/18 border-y border-[#F5EFE4]/18">
+        <div className="mt-12 divide-y divide-[#E8DCC8]/18 border-y border-[#E8DCC8]/18">
           {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -28,15 +28,15 @@ export const FaqSection: React.FC = () => {
                     aria-expanded={isOpen}
                     className="group flex w-full items-center justify-between gap-6 py-6 text-left transition-colors cursor-pointer"
                   >
-                    <span className="font-display text-[16.5px] sm:text-[18px] font-medium text-[#FAF6EE] transition-colors group-hover:text-[#DFC9A4]">
+                    <span className="font-display text-[16.5px] sm:text-[18px] font-medium text-[#F3ECE0] transition-colors group-hover:text-[#D4BA92]">
                       {faq.question}
                     </span>
                     <span
                       aria-hidden="true"
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
                         isOpen
-                          ? 'bg-[#F5EFE4] text-[#042A5A]'
-                          : 'bg-[#031C3E] text-[#DFC9A4] group-hover:bg-[#F5EFE4] group-hover:text-[#042A5A]'
+                          ? 'bg-[#E8DCC8] text-[#042A5A]'
+                          : 'bg-[#031C3E] text-[#D4BA92] group-hover:bg-[#E8DCC8] group-hover:text-[#042A5A]'
                       }`}
                     >
                       {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
@@ -46,7 +46,7 @@ export const FaqSection: React.FC = () => {
 
                 <div
                   className={
-                    isOpen ? 'pb-6 pr-12 text-[15px] leading-[1.75] text-[#E6DBC8]' : 'hidden'
+                    isOpen ? 'pb-6 pr-12 text-[15px] leading-[1.75] text-[#DDD0BA]' : 'hidden'
                   }
                 >
                   {faq.answer}
@@ -56,11 +56,11 @@ export const FaqSection: React.FC = () => {
           })}
         </div>
 
-        <p className="mt-9 text-[14.5px] text-[#E6DBC8]">
+        <p className="mt-9 text-[14.5px] text-[#DDD0BA]">
           Have specific organiser rules or international rigging questions? Write directly to{' '}
           <a
             href={`mailto:${BRAND.email}`}
-            className="font-medium text-[#DFC9A4] underline decoration-[#DFC9A4]/45 underline-offset-4 transition-colors hover:text-[#FAF6EE] hover:decoration-[#FAF6EE]"
+            className="font-medium text-[#D4BA92] underline decoration-[#D4BA92]/45 underline-offset-4 transition-colors hover:text-[#F3ECE0] hover:decoration-[#F3ECE0]"
           >
             {BRAND.email}
           </a>

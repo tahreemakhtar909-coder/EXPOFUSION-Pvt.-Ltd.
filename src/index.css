@@ -6,10 +6,10 @@
   --color-navy-deep: #021734;
   --color-navy: #042A5A;
   --color-navy-ink: #031C3E;
-  --color-cream: #F5EFE4;
-  --color-cream-soft: #FAF6EE;
-  --color-cream-muted: #EDE4D3;
-  --color-cream-sand: #DFC9A4;
+  --color-beige: #E8DCC8;
+  --color-beige-soft: #F3ECE0;
+  --color-beige-muted: #DDD0B8;
+  --color-beige-sand: #D4BA92;
   --color-azure: #0268DA;
 }
 
@@ -17,7 +17,7 @@
   html {
     font-family: var(--font-sans);
     color: #042A5A;
-    background-color: #F5EFE4;
+    background-color: #E8DCC8;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

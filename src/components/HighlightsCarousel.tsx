@@ -135,7 +135,7 @@ export const HighlightsCarousel: React.FC<HighlightsCarouselProps> = ({ onOpenPr
               type="button"
               onClick={prevSlide}
               aria-label="Previous exhibition highlight"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#F5EFE4]/30 bg-[#031C3E]/60 text-[#FAF6EE] transition-colors hover:border-[#F5EFE4] hover:bg-[#F5EFE4] hover:text-[#042A5A] cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E8DCC8]/30 bg-[#031C3E]/60 text-[#F3ECE0] transition-colors hover:border-[#E8DCC8] hover:bg-[#E8DCC8] hover:text-[#042A5A] cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -143,7 +143,7 @@ export const HighlightsCarousel: React.FC<HighlightsCarouselProps> = ({ onOpenPr
               type="button"
               onClick={nextSlide}
               aria-label="Next exhibition highlight"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#F5EFE4]/30 bg-[#031C3E]/60 text-[#FAF6EE] transition-colors hover:border-[#F5EFE4] hover:bg-[#F5EFE4] hover:text-[#042A5A] cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E8DCC8]/30 bg-[#031C3E]/60 text-[#F3ECE0] transition-colors hover:border-[#E8DCC8] hover:bg-[#E8DCC8] hover:text-[#042A5A] cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -175,7 +175,7 @@ export const HighlightsCarousel: React.FC<HighlightsCarouselProps> = ({ onOpenPr
                     }
                     onOpenProject(item.projectId);
                   }}
-                  className="group block w-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DFC9A4]"
+                  className="group block w-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4BA92]"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#031C3E]">
                     <MediaImage
@@ -185,12 +185,12 @@ export const HighlightsCarousel: React.FC<HighlightsCarouselProps> = ({ onOpenPr
                       className="pointer-events-none h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
-                  <div className="flex flex-col justify-between gap-1 border-b border-[#F5EFE4]/20 py-5 transition-colors duration-200 group-hover:border-[#DFC9A4] sm:flex-row sm:items-baseline">
-                    <h3 className="font-display text-[18px] font-medium text-[#FAF6EE]">
+                  <div className="flex flex-col justify-between gap-1 border-b border-[#E8DCC8]/20 py-5 transition-colors duration-200 group-hover:border-[#D4BA92] sm:flex-row sm:items-baseline">
+                    <h3 className="font-display text-[18px] font-medium text-[#F3ECE0]">
                       {item.show}{' '}
-                      <span className="font-normal text-[#DFC9A4]">· {item.location}</span>
+                      <span className="font-normal text-[#D4BA92]">· {item.location}</span>
                     </h3>
-                    <p className="text-[13.5px] text-[#E6DBC8] tabular-nums">
+                    <p className="text-[13.5px] text-[#DDD0BA] tabular-nums">
                       {item.client} · {item.size}
                     </p>
                   </div>
@@ -210,8 +210,8 @@ export const HighlightsCarousel: React.FC<HighlightsCarouselProps> = ({ onOpenPr
               aria-current={idx === activeDotIndex}
               className={`h-[2px] transition-all duration-200 cursor-pointer ${
                 idx === activeDotIndex
-                  ? 'w-10 bg-[#DFC9A4]'
-                  : 'w-4 bg-[#F5EFE4]/25 hover:bg-[#F5EFE4]/60'
+                  ? 'w-10 bg-[#D4BA92]'
+                  : 'w-4 bg-[#E8DCC8]/25 hover:bg-[#E8DCC8]/60'
               }`}
             />
           ))}

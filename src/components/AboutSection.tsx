@@ -21,7 +21,7 @@ export const AboutSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setExpanded((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 border-b border-[#DFC9A4]/60 pb-1 text-[14px] font-medium text-[#DFC9A4] transition-colors hover:border-[#FAF6EE] hover:text-[#FAF6EE] cursor-pointer"
+              className="inline-flex items-center gap-1.5 border-b border-[#D4BA92]/60 pb-1 text-[14px] font-medium text-[#D4BA92] transition-colors hover:border-[#F3ECE0] hover:text-[#F3ECE0] cursor-pointer"
             >
               <span>{expanded ? 'Read less' : 'Read our full story'}</span>
               {expanded ? (
@@ -34,8 +34,8 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Right Column: Editorial Story */}
-        <div className="space-y-5 text-[15.5px] leading-[1.8] text-[#E6DBC8] lg:col-span-7">
-          <p className="text-[17px] leading-[1.7] text-[#FAF6EE]">
+        <div className="space-y-5 text-[15.5px] leading-[1.8] text-[#DDD0BA] lg:col-span-7">
+          <p className="text-[17px] leading-[1.7] text-[#F3ECE0]">
             EXPOFUSION is a full-service exhibition fabrication, corporate event production, and
             commercial interior execution studio built around complete in-house accountability.
           </p>
@@ -52,7 +52,7 @@ export const AboutSection: React.FC = () => {
           </p>
 
           {expanded && (
-            <div className="space-y-5 border-t border-[#F5EFE4]/18 pt-5">
+            <div className="space-y-5 border-t border-[#E8DCC8]/18 pt-5">
               <p>
                 Every engagement starts by studying the organiser technical manual within 48 hours
                 — mapping height allowances, rigging loads, electrical single-line diagrams, fire

@@ -78,7 +78,7 @@ export const IntroStatsSection: React.FC = () => {
     <section
       id="intro"
       ref={sectionRef}
-      className="scroll-mt-20 bg-[#F5EFE4] py-20 lg:py-28"
+      className="scroll-mt-20 bg-[#E8DCC8] py-20 lg:py-28"
     >
       <div className="mx-auto grid w-full max-w-[1380px] items-start gap-14 px-6 md:px-10 lg:grid-cols-12 lg:gap-16">
         {/* Left Column: Editorial Statement */}
