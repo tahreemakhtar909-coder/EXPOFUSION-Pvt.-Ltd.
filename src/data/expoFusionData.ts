@@ -51,13 +51,14 @@ export interface ProjectItem {
   city: string;
   country: string;
   region: 'India' | 'International';
-  category: 'Exhibition Stalls' | 'Corporate Events';
+  category: 'Exhibition Stalls' | 'Corporate Events' | 'Branding';
   industry: string;
   sqm: number;
   year: number;
   scope: string;
   image: string;
   imagePosition?: string;
+  displayMeta?: string;
   allProjectsOnly?: boolean;
   summary: string;
 }
@@ -686,6 +687,186 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'Wood-accented white colonnade corner pavilion with a raised underlit red deck, backlit cantilevered wall displays, dual-level product staging, and hanging greenery.',
   },
+  {
+    id: 'b-p20-universal',
+    title: 'G20 | P20 India 2023 — Universal Development Pole Banner',
+    client: 'G20 · P20 Bharat 2023',
+    city: 'New Delhi',
+    country: 'India',
+    region: 'India',
+    category: 'Branding',
+    industry: 'Government & Summit Branding',
+    sqm: 0,
+    year: 2023,
+    scope: 'Pole banner printing, weather-resistant flex mounting, outdoor installation',
+    image: '/assets/aistudio/09_Making_Benefits_of_Development_f9774feb.jpg',
+    imagePosition: 'object-[50%_20%]',
+    displayMeta: 'Outdoor Pole Banner',
+    summary:
+      'Daylight avenue pole banner produced for G20 | P20 Bharat 2023 featuring the "Making Benefits of Development Universal and All-Inclusive" campaign along a tree-lined corridor in New Delhi.',
+  },
+  {
+    id: 'b-p20-one-sun-taj',
+    title: 'G20 | P20 India 2023 — One Sun, One World Hoarding (Taj Mansingh)',
+    client: 'G20 · P20 Bharat 2023',
+    city: 'New Delhi',
+    country: 'India',
+    region: 'India',
+    category: 'Branding',
+    industry: 'Government & Summit Branding',
+    sqm: 0,
+    year: 2023,
+    scope: 'Large-format roadside hoarding fabrication, structural framing, night installation',
+    image: '/assets/aistudio/06_One_Sun_One_World_B_0a3bb69a.jpg',
+    imagePosition: 'object-[50%_26%]',
+    displayMeta: 'Roadside Hoarding',
+    summary:
+      'High-visibility G20 | P20 Bharat 2023 roadside hoarding displaying "One Sun, One World, One Grid for a Better Future" outside Taj Mahal Hotel on Man Singh Road, New Delhi.',
+  },
+  {
+    id: 'b-g20-global-south-b',
+    title: 'G20 India 2023 — Giving Voice to the Global South Banner',
+    client: 'G20 Bharat 2023',
+    city: 'New Delhi',
+    country: 'India',
+    region: 'India',
+    category: 'Branding',
+    industry: 'Government & Summit Branding',
+    sqm: 0,
+    year: 2023,
+    scope: 'Double-sided pole kiosk graphic, night-time avenue rigging, site audit',
+    image: '/assets/aistudio/04_Giving_Voice_Global_South_B_4eb87276.jpg',
+    imagePosition: 'object-[50%_20%]',
+    displayMeta: 'Outdoor Pole Banner',
+    summary:
+      'Illuminated street-pole branding panel installed near Jor Bagh Metro Station, New Delhi for the G20 Bharat 2023 summit carrying the "Giving Voice to the Global South" message.',
+  },
+  {
+    id: 'b-g20-inclusive',
+    title: 'G20 India 2023 — Inclusive & Action-Oriented Banner',
+    client: 'G20 Bharat 2023',
+    city: 'New Delhi',
+    country: 'India',
+    region: 'India',
+    category: 'Branding',
+    industry: 'Government & Summit Branding',
+    sqm: 0,
+    year: 2023,
+    scope: 'Vertical pole branding print, clamped street mounting, verification',
+    image: '/assets/aistudio/03_Inclusive_Ambitious_Decisive_ebfb75f8.jpg',
+    imagePosition: 'object-[50%_10%]',
+    displayMeta: 'Outdoor Pole Banner',
+    summary:
+      'Vertical boulevard pole banner installed at BK Dutt Colony, New Delhi showcasing the "Inclusive, Ambitious, Decisive and Action-Oriented" G20 Bharat 2023 visual identity.',
+  },
+  {
+    id: 'b-g20-resources',
+    title: 'G20 India 2023 — Resources & Representation Banner',
+    client: 'G20 Bharat 2023',
+    city: 'New Delhi',
+    country: 'India',
+    region: 'India',
+    category: 'Branding',
+    industry: 'Government & Summit Branding',
+    sqm: 0,
+    year: 2023,
+    scope: 'High-contrast flex printing, median pole installation, quality inspection',
+    image: '/assets/aistudio/02_Resources_and_Representation_1792ac41.jpg',
+    imagePosition: 'object-[50%_22%]',
+    displayMeta: 'Outdoor Pole Banner',
+    summary:
+      'Central-median pole banner fabricated and deployed near Jor Bagh Metro Station, New Delhi for G20 Bharat 2023 highlighting "Resources and Representation for all!".',
+  },
+  {
+    id: 'b-p20-working-together',
+    title: 'G20 | P20 India 2023 — Working Together Hoarding',
+    client: 'G20 · P20 Bharat 2023',
+    city: 'New Delhi',
+    country: 'India',
+    region: 'India',
+    category: 'Branding',
+    industry: 'Government & Summit Branding',
+    sqm: 0,
+    year: 2023,
+    scope: 'Wide-format vinyl print, roadside board installation, night QA check',
+    image: '/assets/aistudio/08_Working_Together_0ec10647.jpg',
+    imagePosition: 'object-[50%_24%]',
+    displayMeta: 'Roadside Hoarding',
+    summary:
+      'Wide-format P20 parliamentary summit hoarding placed along Prithviraj Road, New Delhi featuring the "Working Together for a Better and Prosperous Planet" creative.',
+  },
+  {
+    id: 'b-p20-life-a',
+    title: 'G20 | P20 India 2023 — Encouraging LiFE Hoarding (Prithviraj Rd)',
+    client: 'G20 · P20 Bharat 2023',
+    city: 'New Delhi',
+    country: 'India',
+    region: 'India',
+    category: 'Branding',
+    industry: 'Government & Summit Branding',
+    sqm: 0,
+    year: 2023,
+    scope: 'Large-format roadside branding panel, illuminated placement, site handover',
+    image: '/assets/aistudio/07_Encouraging_LiFE_A_83cf0352.jpg',
+    imagePosition: 'object-[50%_24%]',
+    displayMeta: 'Roadside Hoarding',
+    summary:
+      'Summit awareness hoarding installed at 15 Prithviraj Road, New Delhi promoting "Encouraging LiFE: Lifestyle for the Environment" for G20 | P20 Bharat 2023.',
+  },
+  {
+    id: 'b-p20-one-sun-a',
+    title: 'G20 | P20 India 2023 — One Sun, One World Hoarding (Rabindra Nagar)',
+    client: 'G20 · P20 Bharat 2023',
+    city: 'New Delhi',
+    country: 'India',
+    region: 'India',
+    category: 'Branding',
+    industry: 'Government & Summit Branding',
+    sqm: 0,
+    year: 2023,
+    scope: 'Large-format print production, structural mounting, field verification',
+    image: '/assets/aistudio/05_One_Sun_One_World_A_8159d836.jpg',
+    imagePosition: 'object-[50%_24%]',
+    displayMeta: 'Roadside Hoarding',
+    summary:
+      'G20 | P20 Bharat 2023 roadside display mounted near Jammu & Kashmir House on Prithviraj Road, Rabindra Nagar, New Delhi.',
+  },
+  {
+    id: 'b-p20-life-b',
+    title: 'G20 | P20 India 2023 — Encouraging LiFE Hoarding (Aurangzeb Rd)',
+    client: 'G20 · P20 Bharat 2023',
+    city: 'New Delhi',
+    country: 'India',
+    region: 'India',
+    category: 'Branding',
+    industry: 'Government & Summit Branding',
+    sqm: 0,
+    year: 2023,
+    scope: 'Wide-format banner printing, roadside frame mounting, route deployment',
+    image: '/assets/aistudio/10_Encouraging_LiFE_B_55bd836d.jpg',
+    imagePosition: 'object-[50%_24%]',
+    displayMeta: 'Roadside Hoarding',
+    summary:
+      'Night-time roadside hoarding executed at 1 Prithviraj Road, New Delhi as part of the G20 | P20 Bharat 2023 "Encouraging LiFE" city-branding rollout.',
+  },
+  {
+    id: 'b-g20-global-south-a',
+    title: 'G20 India 2023 — Global South Corridor Banner (Night View)',
+    client: 'G20 Bharat 2023',
+    city: 'New Delhi',
+    country: 'India',
+    region: 'India',
+    category: 'Branding',
+    industry: 'Government & Summit Branding',
+    sqm: 0,
+    year: 2023,
+    scope: 'Street-pole banner installation, corridor branding, overnight QA audit',
+    image: '/assets/aistudio/01_Giving_Voice_Global_South_A_2d87db12.jpg',
+    imagePosition: 'object-[50%_18%]',
+    displayMeta: 'Outdoor Pole Banner',
+    summary:
+      'Close-range corridor installation view of the G20 Bharat 2023 "Giving Voice to the Global South" pole banner along the Jor Bagh approach route in New Delhi.',
+  },
 ];
 
 export const HIGHLIGHT_EXTRA_PROJECTS: ProjectItem[] = [
@@ -1134,6 +1315,7 @@ export const SERVICE_OPTIONS = [
   'Exhibition Stall Fabrication',
   'Custom Exhibition Booth',
   'Corporate Events & Conferences',
+  'Event & Outdoor Branding',
   'On-Demand Event Manpower',
   'Commercial Interior Execution',
   'Complete Exhibition Solution',

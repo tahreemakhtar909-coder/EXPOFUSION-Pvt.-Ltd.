@@ -107,7 +107,9 @@ export default function App() {
       const mappedService =
         project.category === 'Corporate Events'
           ? 'Corporate Events & Conferences'
-          : 'Exhibition Stall Fabrication';
+          : project.category === 'Branding'
+            ? 'Event & Outdoor Branding'
+            : 'Exhibition Stall Fabrication';
 
       setPreselectedService(mappedService);
       setPrefilledLocation(`${project.city}, ${project.country}`);

@@ -8,6 +8,7 @@ const FILTERS = [
   'All Projects',
   'Exhibition Stalls',
   'Corporate Events',
+  'Branding',
   'India',
   'International',
 ] as const;
@@ -95,7 +96,9 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectProjectModalId(project.id)}
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#021734] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4BA92]"
+                  className={`relative ${
+                    activeFilter === 'Branding' ? 'aspect-square' : 'aspect-[16/10]'
+                  } w-full overflow-hidden bg-[#021734] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4BA92]`}
                 >
                   <MediaImage
                     src={project.image}
@@ -140,8 +143,11 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
 
                   <div className="mt-5 flex items-center justify-between text-[13px]">
                     <span className="font-medium text-[#F3ECE0] tabular-nums">
-                      {project.sqm.toLocaleString()}{' '}
-                      {project.category === 'Corporate Events' ? 'Delegates' : 'SQM'}
+                      {project.category === 'Branding'
+                        ? project.displayMeta || 'Outdoor Branding'
+                        : `${project.sqm.toLocaleString()} ${
+                            project.category === 'Corporate Events' ? 'Delegates' : 'SQM'
+                          }`}
                     </span>
 
                     <button
@@ -259,13 +265,23 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               <X className="h-5 w-5" />
             </button>
 
-            <div className="aspect-[16/9] w-full bg-[#021734]">
+            <div
+              className={`w-full bg-[#021734] ${
+                activeModalProject.category === 'Branding'
+                  ? 'flex max-h-[65vh] items-center justify-center overflow-hidden'
+                  : 'aspect-[16/9]'
+              }`}
+            >
               <MediaImage
                 src={activeModalProject.image}
                 alt={`${activeModalProject.title} — ${activeModalProject.category} in ${activeModalProject.city}, ${activeModalProject.country} by EXPOFUSION`}
-                className={`h-full w-full object-cover ${
-                  activeModalProject.imagePosition || 'object-center'
-                }`}
+                className={
+                  activeModalProject.category === 'Branding'
+                    ? 'max-h-[65vh] w-full object-contain'
+                    : `h-full w-full object-cover ${
+                        activeModalProject.imagePosition || 'object-center'
+                      }`
+                }
               />
             </div>
 
